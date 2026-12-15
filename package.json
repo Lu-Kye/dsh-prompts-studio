@@ -1,0 +1,51 @@
+{
+  "name": "dsh-prompts-studio",
+  "version": "0.2.0-alpha.1",
+  "description": "Browse design prompts and their rendered results in the DeepSeek Harness sidebar",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:Lu-Kye/dsh-prompts-studio",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "prompts"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "NOTICE.md",
+    "builtin/LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}
