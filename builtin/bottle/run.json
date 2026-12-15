@@ -7,5 +7,11 @@
   "size": "1122 × 1402",
   "output": "image_gen · 底层模型未返回 · 示例数据",
   "inputHash": "dacecaf1ba7e8a8637896b41607619dca48bc3a9c755ebd7a869e317a5ec61d0",
-  "previewHash": "20cb8c63ccada8ac3ea687ab83764a6c3514698deb59865736ca5c8009f9cf9f"
+  "previewHash": "20cb8c63ccada8ac3ea687ab83764a6c3514698deb59865736ca5c8009f9cf9f",
+  "usage": {
+    "inputTokens": 113563,
+    "cachedInputTokens": 99200,
+    "outputTokens": 574,
+    "batchSize": 1
+  }
 }

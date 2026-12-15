@@ -53,6 +53,41 @@ function Icon({ name, size = 17, filled = false }) {
   );
 }
 
+function skillNames(run) {
+  return run?.skills?.join("、") || (run?.skills ? "未使用" : "未记录");
+}
+
+const count = new Intl.NumberFormat("zh-CN");
+function tokenTotal(usage) {
+  return usage
+    ? count.format(usage.inputTokens + usage.outputTokens)
+    : "未记录";
+}
+
+function batchLabel(usage) {
+  return usage?.batchSize > 1 ? `${usage.batchSize} 件合计` : "";
+}
+
+function RunSummary({ run }) {
+  const usage = run?.usage;
+  const batch = batchLabel(usage);
+  return (
+    <span className="ps-run">
+      <span className="ps-facts">
+        <span className="ps-key">模型</span>
+        <span>{run?.model || "未记录"}</span>
+        <span className="ps-key">Skills</span>
+        <span>{skillNames(run)}</span>
+        <span className="ps-usage">
+          <span className="ps-key">Tokens</span>
+          <span className="ps-total">{tokenTotal(usage)}</span>
+          {batch && <span className="ps-batch">{batch}</span>}
+        </span>
+      </span>
+    </span>
+  );
+}
+
 function Studio({ inputActions }) {
   const [compact, setCompact] = useState(false);
   const list = useRef();
@@ -201,6 +236,7 @@ function Studio({ inputActions }) {
                       {x.category}　{x.tags.slice(0, 2).join(" · ")}
                     </small>
                   </span>
+                  <RunSummary run={x.run} />
                 </button>
                 <button
                   className="ps-star"
@@ -259,6 +295,7 @@ function Detail({ x, close, text, edit, input }) {
     }
   }
   const run = x.run;
+  const usage = run?.usage;
   const placeholders = [...new Set(x.prompt.match(/\[[^\]\n]{1,60}\]/g) ?? [])];
   function fill(event) {
     event.preventDefault();
@@ -327,8 +364,21 @@ function Detail({ x, close, text, edit, input }) {
                 Codex · {run.model} · {run.effort}
               </dd>
               <dt>Skills</dt>
-              <dd>
-                {run.skills?.join("、") || (run.skills ? "未使用" : "未确认")}
+              <dd>{skillNames(run)}</dd>
+              <dt>Tokens</dt>
+              <dd className="ps-breakdown">
+                {tokenTotal(usage)}
+                {usage?.batchSize > 1 && (
+                  <span>（{batchLabel(usage)}，无单件统计）</span>
+                )}
+                {usage && (
+                  <small>
+                    输入 {count.format(usage.inputTokens)}
+                    {usage.cachedInputTokens != null &&
+                      `（含缓存命中 ${count.format(usage.cachedInputTokens)}）`}
+                    {" + 输出 "}{count.format(usage.outputTokens)}
+                  </small>
+                )}
               </dd>
               <dt>输出</dt>
               <dd>

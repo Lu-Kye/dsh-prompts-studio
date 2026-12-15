@@ -5,5 +5,11 @@
   "output": "WebGL 2 / Canvas · Chrome 传说宝箱待机帧，原生 JS 时间线",
   "size": "1440 × 900",
   "inputHash": "51feaaef003fa7c7802a779aa8d1397317ea2c467a90e32cf1c3932938d01d5e",
-  "previewHash": "1afe6a5477028c38978168891c24cc4f10470052f6756ae1d2af1e0364e58fec"
+  "previewHash": "1afe6a5477028c38978168891c24cc4f10470052f6756ae1d2af1e0364e58fec",
+  "usage": {
+    "inputTokens": 389819,
+    "cachedInputTokens": 377728,
+    "outputTokens": 17474,
+    "batchSize": 3
+  }
 }

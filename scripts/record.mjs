@@ -1,6 +1,7 @@
 import { readFileSync as read, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { validateUsage } from "./usage.mjs";
 const [id, folder] = process.argv.slice(2);
 const item = JSON.parse(read("builtin/catalog.json")).find(
   (entry) => entry.id === id,
@@ -9,6 +10,7 @@ if (!item) throw Error("Unknown prompt");
 const dir = "builtin/" + id;
 const hash = (data) => createHash("sha256").update(data).digest("hex");
 const meta = JSON.parse(read(folder + "/metadata.json"));
+validateUsage(meta.usage, id);
 if (
   !meta.model ||
   !meta.output ||

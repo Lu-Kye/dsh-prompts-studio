@@ -7,5 +7,11 @@
   "output": "image_gen · 图像模型未返回，杭州地标与构图经 Codex 补充，天气为示意",
   "size": "1122 × 1402",
   "inputHash": "18ab0dc016114687637f009f5eb7e71c77fbda7e05b8debe23b5e4a928d398e2",
-  "previewHash": "726b0049b2409450734df33d852c8f7d1973a91a6af833437d3b573773aea562"
+  "previewHash": "726b0049b2409450734df33d852c8f7d1973a91a6af833437d3b573773aea562",
+  "usage": {
+    "inputTokens": 91875,
+    "cachedInputTokens": 77440,
+    "outputTokens": 815,
+    "batchSize": 1
+  }
 }

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { validateUsage } from "../scripts/usage.mjs";
 const read = (path) => readFileSync(path, "utf8");
 const items = JSON.parse(read("builtin/catalog.json"));
 test("23 attributed or original prompts with searchable verbatim tags", () => {
@@ -63,9 +64,43 @@ test("browser factory registers the DSH tab, renders gallery and disposes", () =
   const html = renderToStaticMarkup(React.createElement(body));
   assert.equal(html.match(/class="ps-entry"/g).length, 23);
   assert.ok(html.includes("Octane Render"));
+  const cards = html.split("<article>").slice(1);
+  assert.equal(cards.length, items.length);
+  for (const [i, item] of items.entries()) {
+    const run = JSON.parse(read(`builtin/${item.id}/run.json`));
+    const { inputTokens, outputTokens, batchSize } = run.usage;
+    const text = cards[i].split("</article>")[0].replace(/<[^>]+>/g, "");
+    assert.ok(text.includes(item.title));
+    assert.ok(text.includes("模型" + run.model));
+    assert.ok(text.includes("Skills" + (run.skills.join("、") || "未使用")));
+    const total = (inputTokens + outputTokens).toLocaleString("zh-CN");
+    assert.ok(text.includes("Tokens" + total));
+    if (batchSize > 1) assert.ok(text.includes(batchSize + " 件合计"));
+    else assert.ok(!text.includes("件合计"));
+  }
   cleanup.reverse().forEach((fn) => fn());
   assert.equal(body, null);
   assert.equal(type, null);
+});
+
+test("token records distinguish unknown usage, single runs and shared runs", () => {
+  const single = { inputTokens: 12, outputTokens: 3, batchSize: 1 };
+  validateUsage(undefined, "unknown");
+  validateUsage(single, "single");
+  validateUsage({ ...single, batchSize: 3, cachedInputTokens: 12 }, "batch");
+  for (const invalid of [
+    { outputTokens: -1 },
+    { inputTokens: "12" },
+    { cachedInputTokens: 13 },
+    { batchSize: undefined },
+    { batchSize: 0 },
+    { batchSize: 1.5 },
+  ]) {
+    assert.throws(
+      () => validateUsage({ ...single, ...invalid }, "bad"),
+      /Invalid generation usage/,
+    );
+  }
 });
 
 test("all previews have a run record and all three original effects have video", () => {

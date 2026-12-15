@@ -1,6 +1,7 @@
 import { build } from "esbuild";
 import { readFileSync as read, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { validateUsage } from "./usage.mjs";
 const json = (path) => JSON.parse(read(path));
 const catalog = json("builtin/catalog.json").map((item) => {
   const dir = "builtin/" + item.id;
@@ -8,6 +9,7 @@ const catalog = json("builtin/catalog.json").map((item) => {
   const input = [prompt, item.brief].filter(Boolean).join("\n\n");
   if (!existsSync(dir + "/run.json")) return { ...item, prompt, input };
   const run = json(dir + "/run.json");
+  validateUsage(run.usage, item.id);
   const bytes = read(dir + "/preview.webp");
   const hash = (value) => createHash("sha256").update(value).digest("hex");
   if (hash(input) !== run.inputHash || hash(bytes) !== run.previewHash)

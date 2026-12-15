@@ -5,5 +5,11 @@
   "output": "HTML / SVG · Chrome 截图",
   "size": "1080 × 1350",
   "inputHash": "876966f9222e62f1b020c9a99f9f71751738d07c059989226d6c6d9107e2b237",
-  "previewHash": "ad09bb0da03454b7bd8c73401dee502cb91a7b40d74b3cb2528d8bddeb429ff3"
+  "previewHash": "ad09bb0da03454b7bd8c73401dee502cb91a7b40d74b3cb2528d8bddeb429ff3",
+  "usage": {
+    "inputTokens": 389819,
+    "cachedInputTokens": 377728,
+    "outputTokens": 17474,
+    "batchSize": 3
+  }
 }

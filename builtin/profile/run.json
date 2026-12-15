@@ -5,5 +5,11 @@
   "size": "1440 × 900",
   "output": "HTML · Chrome 截图",
   "inputHash": "f88c5eed203deeb19f9f21f48509f4248edd336ac5c8d18f7ceffa83d07b2a8c",
-  "previewHash": "694eba3fe232e689767150122e3fa36445b52af39cf2999695fa5864aba1e7a8"
+  "previewHash": "694eba3fe232e689767150122e3fa36445b52af39cf2999695fa5864aba1e7a8",
+  "usage": {
+    "inputTokens": 179732,
+    "cachedInputTokens": 169088,
+    "outputTokens": 11204,
+    "batchSize": 3
+  }
 }

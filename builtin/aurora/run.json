@@ -5,5 +5,11 @@
   "output": "HTML / Canvas · Chrome 实拍，已调整圆环间距",
   "size": "1600 × 900",
   "inputHash": "84f98bf148d587b074ef17392436a828a8cae3e0179f8ea008cee371aa660f01",
-  "previewHash": "1343cc6d6f1f21fdf39bcce5132f96e3dd0bfe914605db65c788b9aaf164f978"
+  "previewHash": "1343cc6d6f1f21fdf39bcce5132f96e3dd0bfe914605db65c788b9aaf164f978",
+  "usage": {
+    "inputTokens": 389819,
+    "cachedInputTokens": 377728,
+    "outputTokens": 17474,
+    "batchSize": 3
+  }
 }
