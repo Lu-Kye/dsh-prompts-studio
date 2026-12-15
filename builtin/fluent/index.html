@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Afterglow • Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d2e6fc;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#132747}main{width:1440px;height:900px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--s));overflow:hidden;background:radial-gradient(ellipse at 68% 30%,white,transparent 55%),linear-gradient(135deg,#91b6f4,#ebfaff 42%,#abc9fb)}
+canvas,section,div,svg{position:absolute}#scene{inset:0;perspective:2400px;transform-style:preserve-3d}
+section{width:652px;height:680px;left:394px;top:102px;transform:rotateY(-14deg) rotateX(12deg) rotateZ(-9deg);transform-style:preserve-3d}
+.glass{background:linear-gradient(125deg,#ffffffcc,#eef6ff82 44%,#daeeffb0 70%,#ffffffc9);border:2px solid #ffffffdf;backdrop-filter:blur(32px) saturate(125%);box-shadow:inset 3px 4px 7px white,inset -3px -4px 9px #779adb6b,1px 5px 0 #b4d1ef,2px 8px 1px #f2ffff,3px 10px 2px #557cb77a,7px 23px 27px #20418538,17px 66px 86px #12357455}
+#plate{inset:0;border-radius:52px}
+#lp{width:410px;height:410px;top:44px;left:206px;border-radius:50%;box-shadow:0 4px 1px #050e27,0 8px 2px #25355a,4px 20px 21px #06153788;transform:translateZ(22px)}
+#art{left:42px;top:41px;width:414px;height:414px;border-radius:22px;transform:translateZ(50px);box-shadow:inset 0 0 3px white,1px 2px 0 #ffcfac,2px 5px 0 #576389,3px 8px 0 #1f3756,6px 21px 22px #08163988}
+#ui{inset:0;transform:translateZ(19px);width:100%;height:100%;overflow:visible}
+#play,.tile{display:grid;place-items:center}
+#play{width:79px;height:79px;left:286px;top:578px;border-radius:50%;background:linear-gradient(145deg,#7de7ff,#166cff 53%,#243ee3);box-shadow:inset 2px 3px 4px #fff9,inset -3px -3px 5px #0729b4,0 5px #122fb4,0 12px 15px #1944a688;transform:translateZ(31px)}
+.tile{border-radius:34px;width:135px;height:135px;left:-148px;top:265px;transform:translateZ(124px) rotateZ(-9deg);grid-auto-flow:column;padding:0 25px}
+i{width:11px;border-radius:8px;background:linear-gradient(100deg,#8bfaff,#198cff 48%,#304cda);box-shadow:inset 1px 2px 1px #fff9,1px 4px 0 #1843be,2px 8px 7px #08368555}
+#heart{left:680px;top:428px;transform:translateZ(104px) rotateZ(22deg);width:117px;height:117px}
+.run section{animation:rise 1.6s cubic-bezier(.15,.76,.25,1) both}.run #lp{animation:slide 1.65s ease-out both}.run .tile{animation:float 2s ease-out both}
+@keyframes rise{from{opacity:0;transform:rotateY(-30deg) rotateX(32deg) translateY(165px) scale(.8)}}@keyframes slide{from{left:50px;rotate:-65deg}}@keyframes float{from{opacity:0;translate:0 130px}}
+</style>
+<main><canvas id="bg" width="2880" height="1800"></canvas><div id="scene"><section>
+<div id="plate" class="glass"></div><canvas id="lp" width="1000" height="1000"></canvas><canvas id="art" width="1000" height="1000"></canvas>
+<svg id="ui" viewBox="0 0 652 680" fill="#132747">
+<text x="45" y="507" font-size="32" font-weight="650" letter-spacing="-.9">Afterglow</text><text x="46" y="534" font-size="18" fill="#42577a">Eli North · Blue Hour</text>
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 558H604" stroke="#8192b6" opacity=".44" stroke-width="5"/><path d="M48 558H264" stroke="#196cff" stroke-width="6"/><circle cx="264" cy="558" r="8" stroke="white" fill="#256aff"/>
+<path d="M493 498h6l9-8v24l-9-8h-6zM515 496q5 6 0 12m5-17q10 11 0 22"/>
+<path d="M123 616h8q6 0 10 8t10 8h7m-6-5 6 5-6 5m-29-5h6l5-3m12-10 5-4h7l-6-5m6 5-6 5M492 625q0-10 10-10h17l-5-5m5 5-5 5m8 2q0 10-10 10h-17l5-5m-5 5 5 5"/>
+</g>
+<g id="prev"><rect x="209" y="608" width="5" height="26" rx="2"/><path d="M217 619l18-11q4-2 4 2v22q0 4-4 2l-18-11q-3-2 0-4"/></g><use href="#prev" transform="translate(652 0) scale(-1 1)"/>
+<g font-size="14" fill="#42577a"><text x="46" y="585">1:38</text><text x="572" y="585">4:12</text></g>
+<circle cx="566" cy="502" r="3"/><circle cx="579" cy="502" r="3"/><circle cx="592" cy="502" r="3"/>
+</svg><div id="play"><svg width="36" height="36"><path fill="white" d="M8 5Q8 1 12 3L34 16Q37 18 34 20L12 33Q8 35 8 31Z"/></svg></div>
+<div class="tile glass"><i style="height:30px"></i><i style="height:58px"></i><i style="height:81px"></i><i style="height:48px"></i><i style="height:24px"></i></div>
+<div class="tile glass" id="heart"><svg width="86" height="86"><defs><radialGradient id="red" cx=".3" cy=".15" r=".88"><stop stop-color="#fff0de"/><stop offset=".29" stop-color="#ff9291"/><stop offset=".76" stop-color="#ff365e"/><stop offset="1" stop-color="#ba174b"/></radialGradient></defs><path style="filter:drop-shadow(1px 6px 1px #ba2250) drop-shadow(0 7px 6px #92214966)" fill="url(#red)" d="M43 74C-29 26 21 -5 43 22C65 -5 115 26 43 74"/></svg></div>
+</section></div></main>
+<script>
+onresize=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1440,innerHeight/900));onresize()
+let seed=443,r=()=> (seed=seed*16807%2147483647)/2147483647,c=bg.getContext('2d')
+function noise(v){let a=c.getImageData(0,0,c.canvas.width,c.canvas.height),d=a.data;for(let j=0;j<d.length;j+=4){let k=(r()-.5)*v;for(let i=0;i<3;i++)d[j+i]+=k}c.putImageData(a,0,0)}
+function grad(g,colors){colors.forEach((x,i)=>g.addColorStop(i/(colors.length-1),x));return g}
+c.scale(2,2)
+function ribbon(fn,colors){
+for(let j=0;j<=600;j++){
+let t=j/600;c.beginPath();c.moveTo(...fn(t).slice(0,2));c.bezierCurveTo(...fn(t).slice(2))
+c.strokeStyle=grad(c.createLinearGradient(0,300,1440,700),colors);c.globalAlpha=.82;c.lineWidth=2;c.stroke()
+c.strokeStyle=j%10===0?'#ffffffaa':'#112cba44';c.lineWidth=.75;c.globalAlpha=j%10===0?.95:.23;c.stroke()
+}c.globalAlpha=1}
+ribbon(t=>[-80,520-360*t,500,600-950*t,800,-380+700*t,1540,210+300*t],['#1c54ec','#83e1ff','#efffff','#639dfd','#214ddd'])
+ribbon(t=>[-60,655+340*t,530,1080-600*t,1090,870+430*t,1520,80+360*t],['#4967eb','#d8ffff','#70cfff','#1437cb','#63bdff','#efffff','#3c75f5'])
+noise(9)
+c=lp.getContext('2d');c.translate(500,500)
+function disc(a,color,x=0,y=0){c.fillStyle=color;c.beginPath();c.arc(x,y,a,0,7);c.fill()}
+disc(500,grad(c.createConicGradient(.2,0,0),['#0b1221','#364768','#141424','#090d1b','#758ba4','#21233b','#090918','#161524','#444260','#090d19','#132037','#94899a','#1f2943','#0b1221']))
+for(let i=172;i<500;i+=1.55){c.beginPath();c.arc(0,0,i,0,7);c.strokeStyle=i%72<5?'#000a':r()<.5?'#0007':'#ffffff33';c.stroke()}
+disc(160,'#ff965c');disc(145,'#fc7949');disc(14,'#152137')
+c=art.getContext('2d');c.fillStyle=grad(c.createLinearGradient(0,0,0,740),['#ee6456','#ff9959','#ffcd81','#fee6ad']);c.fillRect(0,0,1000,1000)
+c.shadowColor='#ffe8ac';c.shadowBlur=70;disc(147,'#fff5ca',663,373);c.shadowBlur=0
+for(let i=0;i<140;i++){c.fillStyle='#fff5ca27';c.fillRect(r()*1100-120,r()*480+90,r()*290,r()*3)}
+for(let [j,col] of ['#f59960','#dc6850','#a64e51','#694263','#364370','#1a375f','#102446','#09182f'].entries()){
+let n=0;c.fillStyle=grad(c.createLinearGradient(0,430+j*70,0,760+j*65),[col,j<4?'#ffb16c':'#366586'])
+for(let x=0;x<1000;x++){n=n*.974+(r()-.5)*10;let y=425+j*70+Math.sin(x*.008+j*3)*59+Math.cos(x*.023+j)*12+n+(j%2?1:-1)*(x-500)*.21
+c.fillRect(x,y,1,1000);if(j>4&&r()<.32){let h=r()*(j-4)*28;for(let a=0;a<h;a+=2)c.fillRect(x-a*.16*r(),y-h+a,a*.29*r()+1,4)}}}
+c.fillStyle='#fff8e1';c.font='500 32px Arial';c.fillText('E  L  I    N  O  R  T  H',66,92);c.font='italic 94px Georgia';c.fillText('Blue Hour',58,194)
+for(let i=0;i<9;i++){let x=r()*280+245,y=270+r()*105;c.strokeStyle='#4a3143';c.lineWidth=3;c.beginPath();c.moveTo(x-13,y-7);c.quadraticCurveTo(x,y-4,x,y+3);c.quadraticCurveTo(x+4,y-5,x+14,y-5);c.stroke()}
+noise(24)
+if(new URLSearchParams(location.search).get('preview')!=='1'){onclick=()=>{scene.classList.remove('run');void scene.offsetWidth;scene.classList.add('run')};onclick()}
+</script></html>

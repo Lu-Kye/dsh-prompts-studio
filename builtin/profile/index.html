@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Guizang</title>
+<style>
+body{margin:0;background:#030613;overflow:hidden}
+main{width:1440px;height:900px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--s));background:radial-gradient(ellipse at 49% 32%,#103fa6 0,#081e54 31%,#060e28 49%,#020510 76%);overflow:hidden}
+svg{display:block;font-family:"Helvetica Neue",Arial,sans-serif}
+.run .sign{animation:light 1.8s both}.run #object{animation:arrive 1.4s cubic-bezier(.12,.72,.23,1) both;transform-origin:50% 86%}
+@keyframes light{0%,23%,30%,37%{opacity:.08}26%,35%,49%,100%{opacity:1}}
+@keyframes arrive{from{transform:translate(-65px,100px) rotate(8deg);opacity:0}}
+</style>
+<main id="stage"><svg width="1440" height="900" viewBox="0 0 1440 900">
+<defs>
+<linearGradient id="skin" x2=".85" y2=".48">
+<stop stop-color="#28428b"/><stop offset=".13" stop-color="#e9aaa6"/><stop offset=".31" stop-color="#b9605c"/><stop offset=".53" stop-color="#7d343c"/><stop offset=".8" stop-color="#35182f"/><stop offset="1" stop-color="#101332"/></linearGradient>
+<linearGradient id="finger" x1=".14" y1="1" x2=".59" y2="0">
+<stop stop-color="#2b172e"/><stop offset=".4" stop-color="#844049"/><stop offset=".68" stop-color="#e18d77"/><stop offset=".88" stop-color="#e4b3b5"/><stop offset="1" stop-color="#5799ff"/></linearGradient>
+<linearGradient id="thumb" x1="0" y1=".15" x2=".78" y2=".8">
+<stop stop-color="#164db2"/><stop offset=".19" stop-color="#87bbff"/><stop offset=".29" stop-color="#edb6b5"/><stop offset=".49" stop-color="#e79079"/><stop offset=".7" stop-color="#b5524c"/><stop offset=".9" stop-color="#52243a"/><stop offset="1" stop-color="#201735"/></linearGradient>
+<linearGradient id="nail" x2=".75" y2=".82"><stop stop-color="#ffe6ce"/><stop offset=".24" stop-color="#fbd1c0"/><stop offset=".56" stop-color="#e6a8a3"/><stop offset=".88" stop-color="#c57270"/><stop offset="1" stop-color="#873c48"/></linearGradient>
+<linearGradient id="face" x2=".86" y2="1">
+<stop stop-color="#238bff" stop-opacity=".83"/><stop offset=".24" stop-color="#0a48b5" stop-opacity=".88"/><stop offset=".53" stop-color="#092561" stop-opacity=".94"/><stop offset=".83" stop-color="#07173f" stop-opacity=".97"/><stop offset="1" stop-color="#0d3b86" stop-opacity=".94"/></linearGradient>
+<linearGradient id="edge" x2="1" y2=".28">
+<stop stop-color="#e7ffff"/><stop offset=".035" stop-color="#3877fc"/><stop offset=".08" stop-color="#7dcdff"/><stop offset=".24" stop-color="#104ce4"/><stop offset=".49" stop-color="#63cbff"/><stop offset=".63" stop-color="#f4ffff"/><stop offset=".74" stop-color="#4487fb"/><stop offset=".92" stop-color="#153f97"/><stop offset=".98" stop-color="#61d6ff"/><stop offset="1" stop-color="white"/></linearGradient>
+<linearGradient id="shine" x1="0" y1="0" x2=".98" y2=".2"><stop stop-color="white" stop-opacity=".22"/><stop offset=".3" stop-color="white" stop-opacity=".02"/><stop offset=".68" stop-color="white" stop-opacity="0"/><stop offset=".86" stop-color="#69ceff" stop-opacity=".1"/><stop offset="1" stop-color="#c4ffff" stop-opacity=".015"/></linearGradient>
+<linearGradient id="tube" x2=".24" y2="1"><stop stop-color="white"/><stop offset=".19" stop-color="#8dfdff"/><stop offset=".49" stop-color="#31caff"/><stop offset=".74" stop-color="#b1fcff"/><stop offset="1" stop-color="#1595ff"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#09cfff" stop-opacity=".74"/><stop offset="1" stop-color="#0073ff" stop-opacity="0"/></radialGradient>
+<filter id="b" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+<clipPath id="port"><circle r="77"/></clipPath>
+<g id="letters" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- G -->
+<path d="M199 84C240 14 174 -2 99 52C-4 127 -23 245 66 215C113 200 165 148 183 117C166 160 129 230 93 271M107 146Q177 113 239 111"/>
+<!-- u i -->
+<path d="M248 115C218 164 201 214 238 192Q268 173 300 114C265 194 269 232 354 112C294 232 337 204 398 125M372 79l10 -15"/>
+<!-- z -->
+<path d="M395 129Q428 99 467 112L383 198C419 163 477 224 480 170"/>
+<!-- a -->
+<path d="M559 125C548 87 501 117 481 161C455 225 518 192 565 110C526 197 543 221 598 144"/>
+<!-- n -->
+<path d="M612 110L572 192C602 145 678 67 653 135C622 210 642 211 699 140"/>
+<!-- g -->
+<path d="M769 123C759 88 709 115 691 164C673 214 728 194 779 107C753 167 729 252 675 278C633 299 613 261 674 229Q772 182 844 136"/>
+<path d="M208 255Q373 207 575 233"/>
+</g>
+</defs>
+<g id="object">
+<path d="M-100 1072L205 757Q263 703 279 562Q283 513 343 479L555 417L731 526L717 705Q674 803 516 884L388 1100Z" fill="url(#skin)"/>
+<path d="M285 592C277 572 278 531 293 505L349 398C366 365 423 338 468 324Q514 307 526 351Q532 380 458 428L415 465L389 583Z" fill="url(#finger)"/>
+<path d="M310 470Q346 395 366 387T474 324" fill="none" stroke="#87dfff" stroke-width="5" filter="url(#s)"/>
+<path d="M513 815Q564 767 599 724L671 661Q722 645 733 690Q731 745 627 805Z" fill="url(#finger)"/>
+<path d="M399 759Q499 797 609 716L530 610Z" fill="#220e27" filter="url(#b)"/>
+<g transform="translate(355 308) rotate(-8) skewX(-4)">
+<rect x="-9" y="11" width="746" height="455" rx="51" fill="#081f54" stroke="url(#edge)" stroke-width="6"/>
+<rect x="-5" y="6" width="746" height="455" rx="49" fill="#1b5aba" fill-opacity=".34" stroke="#97e4ff" stroke-width="2"/>
+<rect width="746" height="455" rx="48" fill="url(#face)" stroke="url(#edge)" stroke-width="4"/>
+<rect x="8" y="8" width="730" height="439" rx="40" stroke="#abddff" stroke-opacity=".45" fill="url(#shine)"/>
+<path d="M9 143V52Q9 10 50 10H563M742 285V407Q742 449 701 450H584" stroke="#edffff" stroke-width="3" fill="none"/>
+<ellipse cx="370" cy="39" rx="491" ry="172" fill="url(#aura)"/>
+<g class="sign" transform="translate(-45 -139) scale(.99 .95)">
+<use href="#letters" stroke="#0039ff" stroke-width="57" filter="url(#b)"/>
+<use href="#letters" stroke="#061f9a" stroke-width="25" y="11"/>
+<use href="#letters" stroke="#009cff" stroke-width="29" filter="url(#s)"/>
+<use href="#letters" stroke="#1066ff" stroke-width="22"/>
+<use href="#letters" stroke="url(#tube)" stroke-width="16"/>
+<use href="#letters" stroke="#eaffff" stroke-width="6" x="-2" y="-3"/>
+<use href="#letters" stroke="#fff" stroke-width="2.4" x="-2" y="-4"/>
+</g>
+<g transform="translate(160 239)">
+<circle r="83" fill="#0b2356" stroke="url(#edge)" stroke-width="3"/>
+<g clip-path="url(#port)">
+<circle r="78" fill="#7be1fa"/>
+<path d="M-83 26L77 -44V90H-80" fill="#3fa2ec"/>
+<path d="M-23 17L-32 48L16 67L19 22" fill="#b6634a"/>
+<path d="M-36 -10Q-38 -56 7 -54Q42 -54 42 -23L44 -4L53 9L44 13Q43 43 27 42L5 37L-21 19Z" fill="#ffca96"/>
+<path d="M2 14Q16 29 42 22Q42 48 21 42Q-3 37 -7 9" fill="#243052"/>
+<path d="M-24 24Q-52 6 -43 -28L-51 -24L-41 -41L-47 -46L-23 -52Q-5 -73 18 -61Q46 -63 50 -43L37 -44L41 -35Q12 -42 -9 -21L-8 1L-17 5Z" fill="#101a3b"/>
+<path d="M-38 -29Q-15 -57 17 -53M-29 -23Q-11 -41 7 -43" stroke="#354679" fill="none" stroke-width="3"/>
+<ellipse cx="-14" cy="4" rx="9" ry="12" fill="#ffb582"/>
+<g stroke="#101934" stroke-width="3" fill="none"><circle cx="20" cy="-6" r="14"/><path d="M6 -8L-10 -11M34 -8H40Q48 -20 52 -9Q54 5 44 5"/></g>
+<circle cx="25" cy="-6" r="2.6" fill="#0f1a39"/>
+<path d="M-81 90Q-79 51 -42 43L-36 25L16 49L23 42L55 83" fill="#ff792b"/>
+<path d="M-39 29Q-24 51 14 54L23 81L-9 54L-42 49" fill="#b43e2e"/>
+</g></g>
+<g fill="white">
+<text x="280" y="225" font-weight="700" font-size="54" letter-spacing="-2">Guizang</text>
+<g transform="translate(522 207)"><circle r="15" fill="#30baff"/><path d="M-7 0L-2 5L8 -6" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<text x="282" y="273" font-weight="600" font-size="29">128.6K<tspan dx="12" font-weight="400" font-size="24" fill="#b6d7ff">followers</tspan></text>
+<path d="M85 349H660" stroke="#8ecaff" opacity=".5"/>
+<text x="85" y="399" font-size="24" fill="#deefff" letter-spacing=".3">Digital artist exploring light, form and code.</text>
+</g></g>
+<!-- thumb -->
+<path d="M356 684Q400 534 494 510Q562 507 534 582Q525 640 414 737" filter="url(#b)" fill="#010720"/>
+<path d="M190 804C240 740 269 687 287 624Q294 599 334 581C391 556 414 488 473 485C512 483 530 517 513 551Q488 600 440 630C416 647 410 711 367 762Q342 798 321 871Z" fill="url(#thumb)"/>
+<path d="M290 622C317 583 352 591 404 527Q458 463 502 499" stroke="#71caff" stroke-width="6" filter="url(#s)" fill="none"/>
+<path d="M414 537Q428 512 466 499Q495 498 506 524Q495 550 460 567Q425 574 414 537" fill="url(#nail)" stroke="#ab625f" stroke-width="2"/>
+<path d="M425 528Q467 488 491 511Q463 502 425 528" fill="#fff9eb" opacity=".68"/>
+<path d="M411 548Q425 579 457 572M338 601Q365 605 383 632M351 596Q378 602 389 622M393 636L397 651" stroke="#7b333e" opacity=".47" fill="none" stroke-width="2.5"/>
+<path d="M-25 999L140 786Q189 720 264 756Q357 783 414 934L387 1010" fill="#091028" filter="url(#b)"/>
+<path d="M-20 957L129 803Q177 748 251 779Q357 810 395 932Z" fill="#101933" stroke="#24417b" stroke-width="6"/>
+<path d="M111 825Q195 706 340 848" fill="none" stroke="#4366a8" stroke-width="9" filter="url(#s)"/>
+</g>
+<rect width="1440" height="900" filter="url(#grain)" opacity=".075" style="mix-blend-mode:screen"/>
+</svg></main>
+<script>
+onresize=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1440,innerHeight/900));onresize()
+if(new URLSearchParams(location.search).get('preview')!=='1'){onclick=()=>{stage.className='';void stage.offsetWidth;stage.className='run'};onclick()}
+</script></html>

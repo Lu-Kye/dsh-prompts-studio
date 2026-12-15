@@ -1,0 +1,11 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "skills": [
+    "imagegen"
+  ],
+  "size": "1122 × 1402",
+  "output": "image_gen · 底层模型未返回",
+  "inputHash": "22fb9d37613e955f150fd8737fb66af423fe9e8bb48cb96c2a4a59a2eaacfd22",
+  "previewHash": "4169c5da759d1b6f926f45d298b1917a5c9ba51db416ab42b8b257a382110f43"
+}

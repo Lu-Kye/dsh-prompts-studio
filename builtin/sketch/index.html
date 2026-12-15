@@ -1,0 +1,74 @@
+<!doctype html><meta charset=utf-8><title>Futures • The wheat deal</title>
+<style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#ffe499}canvas{display:block;width:min(100vw,177.77778vh);cursor:pointer;outline:none}</style>
+<canvas width="3200" height="1800" tabindex="0" aria-label="Futures lesson. Use arrow keys or click to turn pages."></canvas>
+<script>
+const el=document.querySelector('canvas'),c=el.getContext('2d'),ink='#292440',paper='#fff9e9',red='#ff7965',yellow='#ffce47',mint='#77dbb0',blue='#7acbf4',skin='#ffbf89',lilac='#bbabf7'
+c.scale(2,2);c.lineJoin=c.lineCap='round'
+let seed,page=0
+function rnd(){return (seed=seed*16807%2147483647)/2147483647}
+function at(x,y,angle,fn){c.save();c.translate(x,y);c.rotate(angle);fn();c.restore()}
+function draw(p,f,w=6){if(f){c.fillStyle=f;c.fill(p)}if(!w)return;c.strokeStyle=ink;c.lineWidth=w;c.stroke(p);for(let i=0;i<5;i++)at(rnd()*5-2,rnd()*5-2,0,()=>{c.globalAlpha=.36;c.lineWidth=1.5;c.stroke(p)})}
+function path(d,f,w){draw(new Path2D(d),f,w)}
+function oval(x,y,a,b,f,w){let p=new Path2D;p.ellipse(x,y,a,b,0,0,7);draw(p,f,w)}
+function box(x,y,a,b,f,r=18,w){let p=new Path2D;p.roundRect(x,y,a,b,r);draw(p,f,w)}
+function words(t,x,y,h,max=1450,f=ink){c.textAlign='center';c.fillStyle=f;c.font='bold '+h+'px "Chalkboard SE","Comic Sans MS","Trebuchet MS",sans-serif';c.fillText(t,x,y,max)}
+function star(x,y,a=1){at(x,y,.18,()=>{c.scale(a,a);path('M0 -29L8 -8L27 -4L10 9L15 28L-2 17L-22 27L-15 6L-29 -9L-9 -10Z',yellow,5)})}
+function rays(x,y,angle){at(x,y,angle,()=>path('M0 0l-27 -8M6 -18l-22 -22M21 -29l-8 -25',null,5))}
+function grain(x,y,rot){at(x,y,rot,()=>{path('M0 63V-38');for(let j=0;j<3;j++)for(let d of [-1,1])at(0,23-21*j,0,()=>{c.scale(d,1);path('M0 0Q-1 -23 22 -27Q23 -4 0 0Z',yellow,4)});oval(0,-51,8,20,yellow,4)})}
+function face(baker){
+path('M-115 110Q-112 25 0 28Q110 31 112 110Z',baker?red:mint)
+path('M-60 107V52H-42V78H42V52H61V107Z',baker?paper:blue)
+oval(-80,0,20,23,skin);oval(80,0,20,23,skin);box(-81,-89,162,152,skin,63)
+for(let i of [-1,1]){oval(i*31,-5,6,10,ink,0);oval(i*52,14,14,8,'#fa886a',0)}
+path('M-15 15Q0 36 17 14',null,5)
+if(baker){path('M-73 -42V-78C-143 -91 -99 -167 -52 -144C-44 -200 46 -197 50 -145C111 -166 132 -91 74 -77V-42Z',paper);path('M-72 -69H72M-31 -71l-6 -25M29 -71l7 -28')}
+else{path('M-81 -53L-62 -131Q0 -164 63 -131L84 -53Z',yellow);box(-82,-95,164,32,red);oval(0,-61,129,22,yellow);for(let i=-4;i<=4;i++)path('M'+i*23+' -66l-9 11',null,3)}
+}
+function coin(x,y,a){at(x,y,0,()=>{oval(0,0,a,a,yellow);oval(0,0,a*.78,a*.78,null,3);words('$',0,a*.43,a*1.29)})}
+function art(id){
+oval(0,112,147,13,'#eadfc8',0)
+if(id==='farmer'){face(false);grain(104,44,.45);grain(135,50,.7)}
+if(id==='baker'){face(true);at(99,61,-.75,()=>{box(-78,-32,156,64,yellow,32);path('M-40 -29l-9 24M-2 -30l-9 24M36 -30l-9 24',null,5)})}
+if(id==='deal'||id==='close'){at(0,-9,-.09,()=>{box(-102,-128,204,250,blue);box(-87,-110,174,218,paper,7,4);box(-47,-140,94,41,yellow,10);words('FUTURES',0,-57,32,150);path('M-59 -37H56M-59 -16H25M-59 5H50',null,4);if(id==='deal')words('$6',0,83,71);else path('M-57 48l34 35 78 -75',null,12)});rays(118,-79,1.56);star(-136,38)}
+if(id==='date'){box(-130,-108,260,220,paper);box(-130,-108,260,68,red);for(let x of [-76,76])box(x-9,-134,18,47,mint);words('SEPT',0,-58,43);words('15',0,80,120);star(122,73)}
+if(id==='wheat'){for(let j=-2;j<=2;j++)grain(j*33,-64,j*.29);path('M-78 -30Q0 -10 78 -30L69 3Q154 120 47 115H-53Q-149 105 -70 3Z',yellow);box(-79,-23,158,24,red);words('100',0,83,69)}
+if(id==='cash'){for(let j=0;j<4;j++)box(-133,-56-j*15,266,144,mint,10);oval(0,-30,51,55,paper);words('$',0,-4,79);coin(91,60,57);rays(-140,-102,0)}
+if(id==='up'||id==='down'){let up=id==='up';path('M-128 -114V89H137');for(let i=0;i<4;i++){let h=38+(up?i:3-i)*40;box(-100+i*56,87-h,37,h,up?mint:red,6,4)}at(0,-48,up?-.52:.52,()=>path('M-120 0L-45 -22L0 3L119 -10L87 -36M119 -10L92 23',null,9))}
+if(id==='risk'){path('M-25 -123Q0 -159 25 -123L147 78Q159 108 128 108H-128Q-159 108 -147 78Z',yellow);words('!',0,74,160)}
+if(id==='margin'){box(-120,-63,240,168,red);box(-120,-81,219,54,paper);coin(0,-78,63);box(-120,-37,240,142,red);box(29,6,107,58,yellow);oval(60,34,10,10,ink);rays(98,-103,1.6)}
+}
+let data=[
+['What is a futures contract?','A deal made today for a trade in the future.',[
+['farmer','The seller','Mia grows wheat. She worries','the price might fall.'],
+['deal','The agreement','Both sides lock in a price','for a set amount of wheat.'],
+['baker','The buyer','Leo bakes bread. He worries','wheat might cost more.']],'A futures contract is a binding agreement traded on an exchange.'],
+['What goes into the deal?','Imagine a tiny wheat contract for our classroom.',[
+['wheat','How much?','One contract covers 100','bushels of a set wheat grade.'],
+['cash','What price?','They agree on $6 per bushel.','100 × $6 = $600 in value.'],
+['date','When?','September 15 is the date','for delivery in our example.']],'An exchange sets standard terms. Buyers and sellers agree on the price.'],
+['What if prices change?','Compare two possible September prices with the same $6 deal.',[
+['up','Wheat hits $8','Leo gains $200 on futures.','Mia loses $200 on futures.'],
+['cash','Do the math','A $2 change × 100 bushels','means a $200 gain or loss.'],
+['down','Wheat falls to $4','Mia gains $200 on futures.','Leo loses $200 on futures.']],'For Leo, a futures gain can offset higher wheat costs. This is called hedging.'],
+['Where is the risk?','A promise to trade can cost real money.',[
+['margin','A deposit','Each side puts up money','called margin to cover losses.'],
+['risk','Daily changes','Losses can exceed the deposit.','You may need more cash.'],
+['close','Closing a trade','An opposite trade in the same','contract can end the position.']],'Quick quiz: If wheat rises to $7, who gains $100 on futures?']]
+function render(n){page=(n+4)%4;seed=55;let [title,sub,cards,foot]=data[page],bg=['#ffe499','#afe7d4','#badefa','#f7c7af'][page];document.body.style.background=bg;c.fillStyle=bg;c.fillRect(0,0,1600,900)
+box(51,35,216,55,ink);words('MONEY LAB',159,74,29,186,paper)
+words('LESSON   0'+(page+1)+' / 04',1415,76,29,245)
+words(title,800,149,78,1050);words(sub,800,207,37,1400)
+star(113,166,1.32);rays(1480,176,2.1)
+cards.forEach(([id,t,l,q],j)=>at(299+j*501,491,[-.015,.011,-.013][j],()=>{
+box(-224,-233,464,474,ink,27);box(-232,-242,464,474,paper,27)
+oval(-183,-193,29,29,[mint,yellow,red][j]);words(j+1,-183,-181,33)
+at(0,-46,0,()=>art(id));box(-187,89,374,58,[mint,yellow,red][j],13,4);words(t,0,130,37,350)
+words(l,0,183,27,429);words(q,0,216,27,429)
+}))
+words(foot,800,797,34,1445)
+for(let j=0;j<4;j++)oval(731+j*46,856,10,10,j===page?ink:paper,4)
+for(let x of [105,1495])at(x,852,0,()=>{box(-48,-27,96,54,paper,23,5);if(x<800)c.scale(-1,1);path('M-21 0H20L6 -13M20 0L6 13')})
+for(let i=0;i<58000;i++){c.fillStyle=i%2?'#27153912':'#ffffff36';c.fillRect(rnd()*1600,rnd()*900,rnd()*2,1)}
+}
+render(0);el.onclick=e=>render(page+(e.offsetX<el.clientWidth*.16?-1:1));onkeydown=e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))render(page+(e.key==='ArrowLeft'?-1:1))}
+</script>

@@ -1,0 +1,277 @@
+[
+  {
+    "id": "summon",
+    "title": "SSR 抽卡 · 星穹来信",
+    "tags": [
+      "全息镭射",
+      "星轨",
+      "烫金"
+    ],
+    "category": "游戏",
+    "source": null,
+    "brief": ""
+  },
+  {
+    "id": "aurora",
+    "title": "极光数据面板",
+    "category": "UI",
+    "tags": [
+      "磨砂玻璃",
+      "极光渐变",
+      "Bento"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/渐变拟物玻璃卡片风格 PPT.md",
+    "brief": "设计一屏音乐分析产品「Orbit FM」的收听报告，深色模式，突出发光立体环形图、播放趋势、艺术家排行，使用虚构数据。\n将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "nova",
+    "title": "技能释放 · 潮汐星阵",
+    "tags": [
+      "法阵",
+      "拖尾",
+      "冲击波"
+    ],
+    "category": "游戏",
+    "source": null,
+    "brief": ""
+  },
+  {
+    "id": "forge",
+    "title": "装备强化 · 熔金工坊",
+    "tags": [
+      "熔金",
+      "火星",
+      "倒角"
+    ],
+    "category": "游戏",
+    "source": null,
+    "brief": ""
+  },
+  {
+    "id": "island",
+    "title": "云端岛屿城市海报",
+    "category": "生图",
+    "tags": [
+      "Octane Render",
+      "C4D",
+      "Isometric City",
+      "Micro World",
+      "Living Ecosystem",
+      "8k Resolution",
+      "soft light projection"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/云端岛屿城市海报.md",
+    "brief": "城市名称为杭州，竖版 4:5。"
+  },
+  {
+    "id": "ticket",
+    "title": "票据风封面海报",
+    "category": "设计",
+    "tags": [
+      "网格排版",
+      "条形码",
+      "中英混排"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/票据风封面海报.md",
+    "brief": "文案为「声场漫游」 SOUND WALK，上海夜间声音艺术节入场券，2026.09.18，纵向 4:5，黑白配一点钴蓝。\n将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "relic",
+    "title": "手游高光时刻",
+    "category": "游戏",
+    "tags": [
+      "冲击波",
+      "粒子",
+      "蓄力",
+      "回弹"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/Text/手游高光时刻动效.md",
+    "brief": "原创星辉宝箱，绿蓝紫金四级。以 1440×900 桌面版为主。"
+  },
+  {
+    "id": "fluent",
+    "title": "Fluent 界面包装",
+    "category": "UI",
+    "tags": [
+      "边缘光",
+      "漫射光",
+      "磨砂玻璃"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/微软 Fluent 风 UI 包装.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "quest",
+    "title": "进阶关卡地图",
+    "category": "游戏",
+    "tags": [
+      "粘土",
+      "关卡",
+      "浮窗"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/职业爱好进阶之路关卡地图.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "screen",
+    "title": "屏幕使用时长",
+    "category": "UI",
+    "tags": [
+      "Octane Render",
+      "生命生态系统"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/屏幕使用时长可视化海报.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。\n用虚构的一天屏幕使用数据设计，竖版。"
+  },
+  {
+    "id": "board",
+    "title": "决策棋盘",
+    "category": "游戏",
+    "tags": [
+      "棋盘",
+      "树脂",
+      "盲盒"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/3D四象限决策矩阵海报.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。\n主题为独立游戏开发任务排期，按重要性和紧急度分区。"
+  },
+  {
+    "id": "chart",
+    "title": "立体信息图",
+    "category": "设计",
+    "tags": [
+      "3D",
+      "信息图"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/ 3D信息图.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。\n主题为城市雨水循环。"
+  },
+  {
+    "id": "ink",
+    "title": "手绘标题动画",
+    "category": "动效",
+    "tags": [
+      "hand-drawn",
+      "animation"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/Video/文字标题动画.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "profile",
+    "title": "社交名片",
+    "category": "UI",
+    "tags": [
+      "亚克力",
+      "荧光蓝",
+      "光线追踪"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/社交媒体信息展示卡片.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "museum",
+    "title": "历史微缩展柜",
+    "category": "生图",
+    "tags": [
+      "博物馆",
+      "衬线体"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/历史事件博物馆微缩海报.md",
+    "brief": "采用双助推器首次同步着陆场景，日期为 2018 年 2 月 6 日，竖版 4:5。"
+  },
+  {
+    "id": "bottle",
+    "title": "玻璃瓶里的旅行",
+    "category": "生图",
+    "tags": [
+      "经纬度",
+      "天气",
+      "玻璃"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/玻璃瓶微缩地点模型.md",
+    "brief": "地点为京都，春季傍晚 17:30，晴间多云 18°C 为示例天气，不需查询，竖版 4:5。"
+  },
+  {
+    "id": "rings",
+    "title": "磨砂玻璃圆环",
+    "category": "动效",
+    "tags": [
+      "堆叠",
+      "倒影",
+      "暖白色"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/磨砂玻璃圆环PPT图表.md",
+    "brief": "让圆环依次悬浮、旋转并缓慢落下，循环播放。\n将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "loop",
+    "title": "动态演讲背景",
+    "category": "动效",
+    "tags": [
+      "循环动画",
+      "动态图形",
+      "黑色背景"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/Video/动态PPT背景与循环动画.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "sleep",
+    "title": "睡眠地质层",
+    "category": "UI",
+    "tags": [
+      "玻璃",
+      "微缩景观",
+      "深睡"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/睡眠报告地质层海报.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。\n示例数据为清醒 10 分钟、REM 100 分钟、核心 260 分钟、深睡 80 分钟。"
+  },
+  {
+    "id": "editorial",
+    "title": "社论风信息图",
+    "category": "设计",
+    "tags": [
+      "扁平化矢量插画",
+      "粗黑线条",
+      "视觉层级"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/扁平插画社论风信息图.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。\n以咖啡烘焙为主题。"
+  },
+  {
+    "id": "sketch",
+    "title": "概念涂鸦图",
+    "category": "设计",
+    "tags": [
+      "hand-drawn",
+      "doodle-style"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/一图读懂概念涂鸦图.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+  },
+  {
+    "id": "slides",
+    "title": "矢量插画演示",
+    "category": "设计",
+    "tags": [
+      "矢量",
+      "插画"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/矢量插画风格PPT生成.md",
+    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。\n以春季植物观察为主题，展示一页。"
+  },
+  {
+    "id": "jelly",
+    "title": "果冻图标",
+    "category": "生图",
+    "tags": [
+      "阴影",
+      "底座",
+      "3D"
+    ],
+    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/3D果冻图标.md",
+    "brief": "不依赖参考图，使用原创橘红渐变果冻相机图标，珊瑚橙色背景，正方形。"
+  }
+]

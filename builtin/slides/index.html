@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><title>Spring Field Notes · 春季植物观察</title>
+<style>*{margin:0}body{background:#f9f1db;height:100vh;display:grid;place-items:center}svg{width:min(100vw,177.77778vh);display:block}text{fill:#201d19;font-family:"PingFang SC",sans-serif}</style>
+<svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="grain"><feTurbulence baseFrequency=".71" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="1600" height="900" fill="#fff6df"/>
+<g id="scene" stroke="#201d19" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"></g>
+<g text-anchor="middle">
+<text x="800" y="477" style="font:900 164px Georgia,'Times New Roman',serif;letter-spacing:-8px;stroke:#201d19;stroke-width:3">Spring Field Notes</text>
+<rect x="511" y="514" width="578" height="51" fill="#ff876b" stroke="#201d19" stroke-width="3"/>
+<text x="800" y="548" style="font:bold 22px Arial;letter-spacing:4px">A GUIDE TO PLANT OBSERVATION</text>
+</g>
+<g stroke="#201d19" stroke-width="2"><path d="M80 540H480M1120 540H1520M550 615V787M1050 615V787M80 826H1520"/></g>
+<g id="copy"></g>
+<text x="80" y="867" font-weight="700" font-size="21" letter-spacing="4">自然笔记　/　春季植物观察</text>
+<text x="1520" y="867" text-anchor="end" style="font:bold 18px Arial;letter-spacing:4px">BOTANY CLUB　 •　 VOL. 01　 /　 SPRING</text>
+<rect width="1600" height="900" filter="url(#grain)" opacity=".092" pointer-events="none"/>
+</svg>
+<script>
+let s='',w='#fff6df',m='#8fcdb0',g='#4b9380',b='#85aec5',y='#f6c449',r='#fa8065',o='#ca643e',d='#201d19'
+function path(a,f='none'){s+='<path d="'+a+'" fill="'+f+'"/>'}
+function rect(x,Y,W,H,f,a=0){s+='<rect x="'+x+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="'+a+'" fill="'+f+'"/>'}
+function dot(x,Y,a,f){s+='<circle cx="'+x+'" cy="'+Y+'" r="'+a+'" fill="'+f+'"/>'}
+function at(x,Y,t,fn){s+='<g transform="translate('+x+' '+Y+') rotate('+t+')">';fn();s+='</g>'}
+function flower(x,Y,f,a=9){at(x,Y,0,()=>{for(let i=0;i<6;i++)at(0,0,i*60,()=>dot(0,-a*1.5,a,f));dot(0,0,a,y)})}
+function tree(x,Y,h,f,i){at(x,Y,0,()=>{if(i)path('M0 -'+h+' L30 -26 H-30Z',f);else rect(-26,-h,52,h-25,f,26);path('M0 0V-'+(h-26)+' M0 -42l-13 -13 M0 -56l12 -12')})}
+dot(787,99,45,y)
+for(let i=0;i<24;i++)at(787,99,i*15,()=>path('M0 -56v-'+(i%2?9:22)))
+for(let [x,Y] of [[115,60],[525,76],[977,51],[1395,67]])at(x,Y,0,()=>{path('M-47 0a11 11 0 0 1 0 -22h14a20 20 0 0 1 36 -9a17 17 0 0 1 28 9h15a11 11 0 0 1 0 22Z',w);path('M-27 11H5m11 0h8')})
+for(let x of [53,223,454,638,903,1206,1510])at(x,33+x%65,0,()=>path('M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10Z',y))
+for(let x of [663,698,1040,1484,193])at(x,83+x%37,0,()=>path('M-10 -5Q-3 -6 0 2Q3 -6 10 -5'))
+path('M15 215L137 106L244 180L370 80Q381 71 392 81L539 203L640 119L772 217L924 93L1055 184L1179 84L1312 194L1450 112L1585 222V277H15Z',b)
+path('M321 119L370 80Q381 71 392 81L444 124L398 111L381 129L357 111Z M877 131L924 93L976 129L932 121L915 135L904 122Z',w)
+path('M15 177Q162 119 383 200Q540 104 808 186Q1148 102 1320 186Q1490 138 1585 174V284H15Z',m)
+for(let x of [62,106,164,413,464,499,1015,1067,1320,1370,1498,1541])tree(x,230,x%63+65,x%2?g:y,x%3)
+function home(x,Y,f){at(x,Y,0,()=>{rect(-65,-65,130,65,w);rect(28,-104,17,46,o);rect(24,-109,25,9,w);path('M-78 -65L-48 -108H44L77 -65Z',f);for(let j=-40;j<=38;j+=14)path('M'+j+' -99l-9 25');rect(-13,-44,26,44,b,10);for(let j of [-52,28]){rect(j,-46,24,26,y);path('M'+j+' -33h24m-12 -13v26')}})}
+home(338,225,y);home(211,244,r)
+at(1193,237,0,()=>{path('M-45 0L-29 -129H29L45 0Z',w);path('M-40 -126L0 -170L40 -126Z',o);rect(-12,-40,24,40,r,10);for(let i=0;i<4;i++)at(0,-123,32+i*90,()=>{path('M0 0V-92H19V-26H0',y);for(let j=34;j<90;j+=12)path('M0 -'+j+'h19')});dot(0,-123,10,r)})
+at(615,238,0,()=>{path('M-92 0V-63L-40 -111H40L92 -63V0Z','#bee7d4');for(let i=-2;i<=2;i++)path('M'+i*32+' 0v-63L'+i*14+' -111');path('M-92 -63H92M-92 -32H92');rect(-17,-49,34,49,g);dot(6,-22,3,y)})
+path('M15 244Q212 190 463 237Q677 192 830 235Q1103 193 1358 232Q1494 187 1585 221V295H15Z',y)
+path('M814 208Q1000 213 901 232T1024 295H634Q637 266 802 241T814 208Z',b)
+path('M797 259h64m-122 14h77m58 6h22m-8 -58h25', 'none')
+for(let x of [40,93,433,482,1367,1417,1527])tree(x,263,96+x%53,x%2?m:g,x%2)
+for(let x of [269,513,1012,1306])at(x,253,0,()=>{rect(0,-18,121,9,w);for(let j=5;j<120;j+=26)path('M'+j+' 0v-28l6 -6 6 6V0Z',w)})
+for(let i=0;i<2;i++)at(i?1585:15,295,0,()=>{s+='<g transform="scale('+(i?-1:1)+' 1)">';path('M0 0V-32Q81 -64 226 -26Q395 -61 567 0Z',m);for(let j=0;j<10;j++){let x=24+j*51,h=31+(j*37)%51;at(x,0,0,()=>{path('M0 0V-'+h+' M0 -8Q-20 -8 -21 -24Q-3 -25 0 -8M0 -14Q21 -17 21 -32Q0 -30 0 -14',g);flower(0,-h,[r,w,y][j%3],7+j%3)})}s+='</g>'})
+let copy=''
+for(let j=0;j<3;j++)at(133+j*500,650,0,()=>{
+dot(0,0,45,[m,y,r][j])
+if(!j)path('M0 28Q5 -18 28 -24Q32 2 1 3Q-26 3 -27 -17Q1 -17 0 9Z',w)
+if(j===1){path('M-24 24Q-33 -21 23 -27Q33 22 -24 24Z',w);path('M-29 30L15 -17M-9 8v-19M-9 8h19')}
+if(j===2)flower(0,0,w,11)
+copy+='<g transform="translate('+(204+j*500)+' 0)"><text y="635" style="font:bold 17px Arial;letter-spacing:3px">0'+(j+1)+'　/　'+['BUD','LEAF','BLOOM'][j]+'</text><text y="688" font-size="42" font-weight="900">'+['芽尖初醒','新叶舒展','花朵绽放'][j]+'</text></g>'
+;[['选一根向阳的枝条，每隔三天','画下芽鳞裂开、嫩芽探出的样子。'],['对着光看叶脉的走向，描出叶缘，','比较新叶与老叶的颜色和厚度。'],['数一数花瓣，记下第一朵花的','开放日期和来访的昆虫。']][j].forEach((t,i)=>copy+='<text x="'+(88+500*j)+'" y="'+(746+38*i)+'" font-size="24">'+t+'</text>')})
+document.getElementById('scene').innerHTML=s;document.getElementById('copy').innerHTML=copy
+</script>

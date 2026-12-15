@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>前端工程师的进阶之路</title><style>*{margin:0}body{display:grid;place-items:center;height:100dvh;background:#142036}canvas{width:min(100vw,80dvh);height:auto;display:block}</style><canvas width="2160" height="2700"></canvas><script>
+const c=document.querySelector('canvas'),g=c.getContext('2d'),P=Math.PI,T=P*2;g.scale(2,2);
+let seed=1357,R=()=> (seed=seed*16807%2147483647)/2147483647;
+function grad(a,...colors){colors.forEach((v,i)=>a.addColorStop(i/(colors.length-1),v));return a}
+function L(y,h,...a){return grad(g.createLinearGradient(0,y,0,y+h),...a)}
+function paint(f,s,w=1){if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}}
+function box(x,y,w,h,r,f,s,d){g.beginPath();g.roundRect(x,y,w,h,r);paint(f,s,d)}
+function e(x,y,a,b,f,s,w){g.beginPath();g.ellipse(x,y,a,b,0,0,T);paint(f,s,w)}
+function path(p,f,s,w){let a=new Path2D(p);if(f){g.fillStyle=f;g.fill(a)}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke(a)}return a}
+function at(x,y,r,k,fn){g.save();g.translate(x,y);g.rotate(r);g.scale(k,k);fn();g.restore()}
+function txt(t,x,y,n,f,b=800,align='center',s,w){g.font=b+' '+n+'px "PingFang SC","Microsoft Yahei",sans-serif';g.textAlign=align;if(s){g.strokeStyle=s;g.lineWidth=w;g.strokeText(t,x,y)}g.fillStyle=f;g.fillText(t,x,y)}
+g.lineCap=g.lineJoin='round';
+box(0,0,1080,1350,0,L(0,1350,'#2694ef','#70dbff','#fff3ca','#7ccce7','#30a0bd'))
+function ball(x,y,a,b,h,m,d){at(x,y,0,1,()=>{g.scale(a,b);e(0,0,1,1,grad(g.createRadialGradient(-.4,-.55,.04,-.24,-.32,1.35),h,m,d))})}
+function cloud(x,y,k){at(x,y,0,k,()=>{for(let [u,v,a] of [[-75,3,49],[64,0,57],[0,-19,73],[-42,13,46],[30,16,44]])ball(u,v,a,a*.76,'white','#f5ffff','#aadbf5')})}
+for(let i=0;i<42;i++){g.globalAlpha=.25+R()*.6;cloud(R()*1080,170+R()*1180,R()*1.5+.4)}g.globalAlpha=1
+for(let i=0;i<7;i++){g.beginPath();g.arc(434,437,259-i*11,P,T);paint(null,['#ff7887','#ffab4d','#ffed69','#91f877','#65f4fd','#688cff','#bb88ff'][i],12)}
+for(let i=0;i<26;i++)at(352,337,i*T/26,1,()=>path('M0 0L-29 -380L30 -380Z',L(-380,380,'#fff0','#ffffbc88')))
+e(352,337,390,390,grad(g.createRadialGradient(352,337,0,352,337,390),'#ffff94','#ffffc200'))
+function rock(x,y,k){ball(x,y,33*k,30*k,'#ccd7e8','#7f8bad','#414370')}
+function island(x,y,a,b,forest){
+at(x,y,0,1,()=>{
+for(let i=0;i<100;i++){let u=R()*2-1,v=Math.sqrt(1-u*u);ball(u*(a-34),v*(b+R()*86),32+R()*18,43+R()*24,'#edb067',forest?'#736585':'#b56841','#58375b')}
+for(let i=0;i<42;i++){let t=i*T/42;ball((a-22)*Math.cos(t),b*Math.sin(t)+13,36,33,'#c3fc4f',forest?'#21996b':'#73c523','#126349')}
+e(0,0,a,b+6,L(-b,b*2,'#edff76',forest?'#63ce61':'#adf041',forest?'#1ba26e':'#71cd2b'))
+for(let i=0;i<190;i++){let t=R()*T,l=Math.sqrt(R());e(Math.cos(t)*l*(a-10),Math.sin(t)*l*b,2+R()*6,1+R()*2,R()<.6?'#fff87988':'#267e4529')}
+})}
+function tree(x,y,k){at(x,y,0,k,()=>{
+e(5,0,38,10,'#18453644');box(-9,-60,18,61,7,'#914331')
+for(let j=0;j<3;j++)at(0,-27-j*30,0,1-j*.16,()=>path('M-44 -9 Q-48 10 0 10 Q48 10 44 -9 L10 -78 Q0 -99 -10 -78Z',grad(g.createLinearGradient(-39,-20,36,14),'#c9f855','#31bb74','#036569')))
+})}
+function road(p,w,steps){
+for(let [dy,d,col] of [[26,12,'#854134'],[17,12,'#cb6931'],[6,12,'#fff0a1'],[0,0,'#f5ae52'],[-5,-14,'#ffcd76']])at(0,dy,0,1,()=>path(p,null,col,w+d))
+if(steps){g.setLineDash([2,23]);g.lineCap='butt';path(p,null,'#c57536aa',w-4);g.lineCap='round'}
+g.setLineDash([10,14]);path(p,null,'#fffdea',5);g.setLineDash([])
+let a=document.createElementNS('http://www.w3.org/2000/svg','path');a.setAttribute('d',p)
+for(let i=39;i<a.getTotalLength()-12;i+=83){let u=a.getPointAtLength(i),v=a.getPointAtLength(i+2);at(u.x,u.y,Math.atan2(v.y-u.y,v.x-u.x),1,()=>{for(let j of [-1,1]){e(j*7,j*11,7,4,'#ae5a32');e(j*7-10,j*11,2,3.5,'#ae5a32')}})}
+}
+island(343,441,248,81)
+cloud(138,482,.76);cloud(505,505,.63)
+let gold=['#fffca2','#ffbd16','#c5670a'],cream=['white','#fff7d6','#d49b6d']
+function mold(x,y,w,h,a=gold){box(x,y,w,h,Math.min(h/2,11),L(y,h,...a),'#97412155',1.5)}
+for(let i=0;i<4;i++)mold(165+i*12,406-i*14,340-i*24,22,i%2?gold:cream)
+box(220,287,230,82,2,L(287,82,'#724490','#322c68'))
+for(let x of [211,264,405,458]){
+mold(x-25,346,50,15);box(x-16,284,32,64,9,grad(g.createLinearGradient(x-16,0,x+16,0),'#ffd080','white','#fff0bc','#d98f4b'));mold(x-24,279,48,19)}
+path('M159 279Q154 271 174 264L323 193Q335 186 347 193L500 263Q524 278 502 283H168Z',L(195,89,...gold),'#b3641b',4)
+path('M214 260L335 205L456 260Z','#ed7322','#fff6ae',5)
+mold(155,272,360,17)
+function star(x,y,k){at(x,y,0,k,()=>{let p='';for(let i=0;i<10;i++){let t=i*P/5,r=i%2?22:42;p+=(i?'L':'M')+Math.sin(t)*r+' '+(-Math.cos(t)*r)}path(p+'Z',L(-42,84,...gold),'#bf610a',7);path(p+'Z',null,'#fffa98',3);for(let j of [-1,1])e(j*8,0,3,7,'#633228')})}
+star(335,235,.76)
+g.shadowColor='#fff962';g.shadowBlur=44
+path('M291 327L314 301H358L379 327L335 380Z','#28eafe','white',5)
+path('M291 327H379L335 380Z','#1784ff');path('M316 327L335 301L355 327L335 380Z','#72fffb');g.shadowBlur=0
+at(482,409,-.13,.74,()=>{mold(-53,-68,106,73);box(-45,-57,90,54,7,'#bb3a24');mold(-56,-37,112,9);mold(-11,-41,22,24);e(0,-30,4,6,'#592e20')})
+road('M774 744C733 598 294 658 333 432',69,true)
+island(742,777,296,112,true)
+for(let [x,y,k] of [[530,749,.8],[565,730,1.2],[611,729,.8],[863,706,.95],[919,733,1.34],[973,772,.84],[648,726,.62]])tree(x,y,k)
+for(let i=0;i<10;i++)rock(869+R()*112,756+R()*61,.5+R()*.63)
+at(824,769,.23,1,()=>{
+rock(0,5,1.35)
+path('M-15 -110H15L9 -8L0 5L-10 -8Z','#daffff','#37406b',5);path('M0 -107H14L8 -9L0 0Z','#729bea')
+box(-9,-166,18,62,7,'#6a3993');mold(-43,-119,86,16);ball(0,-111,16,16,...gold);ball(0,-111,10,10,'#ffc3ee','#ff2465','#9b104c');mold(-16,-173,32,16)})
+at(594,787,-.18,.85,()=>{path('M-58 -91L0 -110L58 -91Q66 -16 0 8Q-66 -16 -58 -91Z','#3355ce','#ffbc25',12);star(0,-53,.78)})
+road('M285 1169C204 947 767 1068 720 776',88,true)
+island(328,1182,307,101)
+for(let i=0;i<7;i++)tree(85+i*68,1162-R()*35,.58+R()*.5)
+at(224,1176,0,1,()=>{
+e(0,0,112,26,'#35531f55');mold(-87,-115,174,121,cream)
+box(40,-177,31,66,8,'#aa4837')
+path('M-120 -105Q-130 -119 -102 -133L-12 -196Q0 -205 12 -196L110 -131Q133 -105 111 -99Z',L(-201,105,'#ffac58','#ff4937','#b91e35'),'#943035',5)
+for(let i=0;i<7;i++)path('M'+((i-3)*7)+' -172L'+((i-3)*32)+' -112',null,'#ff8653',7)
+box(-28,-76,56,82,[26,26,5,5],'#96472e','#ffb437',7);ball(15,-28,6,6,...gold)
+for(let j of [-55,55]){e(j,-54,18,20,'#31c4fa','#b36828',6);box(j-2,-72,4,36,1,'white')}
+txt('</>',0,-127,32,'white',900)})
+at(456,1198,.18,1,()=>{box(-86,-103,172,105,13,'#263554','#eefaff',8);txt('{ JS }',0,-39,39,'#fff45c');mold(-99,-2,198,17,cream);box(-31,0,62,7,3,'#849ac0')})
+for(let i=0;i<25;i++){let x=78+R()*490,y=1201+R()*44;for(let j=0;j<5;j++)e(x+6*Math.sin(j*T/5),y+6*Math.cos(j*T/5),4,4,i%2?'white':'#ff7290');e(x,y,4,4,'#ffab18')}
+road('M533 1421C535 1304 309 1325 346 1180',106)
+
+function sign(x,y,name,level,l1,l2,time){
+at(x,y,0,1,()=>{
+for(let j of [61,339])box(j-12,12,24,231,9,'#915030','#633425',5)
+box(0,8,402,196,22,'#5c2e24','#673020',7)
+for(let i=0;i<3;i++){
+let v=i*65;box(0,v,402,67,13,L(v,67,'#ffc066','#e58232','#af5127'),'#79381b',4)
+for(let j=0;j<6;j++){let a=R()*325,b=v+9+R()*46;path('M'+a+' '+b+'q24 -6 58 0',null,'#90472144',2)}
+for(let j of [16,386])ball(j,v+32,6,6,'#fff6be','#b86a39','#643120')}
+box(23,70,356,108,11,'#763321b8')
+txt(name,31,50,38,'#fffbd1',900,'left','#753518',5);txt(level,375,46,21,'#fff590',900,'right','#733117',4)
+txt(l1,201,113,23,'#fffdec');txt(l2,201,150,23,'#fffdec')
+box(72,187,258,54,27,'#28365b','#ffdc63',5)
+e(103,214,16,16,'#ffebad','#ffac36',3);path('M103 204V215L111 219',null,'#744029',3)
+txt('预计耗时  '+time,218,222,22,'#fff7c2')
+})}
+sign(622,268,'神之殿','Lv. 99  MASTER','主导前端架构与工程体系','带领团队攻克复杂技术难题','5 年以上')
+sign(43,623,'试炼场','Lv. 10  PRO','熟练运用框架与 TypeScript','能独立交付并优化复杂应用','1–3 年')
+sign(627,1038,'新手村','Lv. 1  NOOB','掌握 HTML、CSS 和 JS','能独立还原页面并实现交互','3 个月')
+for(let [x,y,k] of [[66,235,.54],[1010,162,.79],[953,583,.57],[116,943,.76],[970,956,.52],[577,568,.4]])star(x,y,k)
+for(let i=0;i<42;i++){let x=R()*1080,y=155+R()*1100;if(x<30||x>1050||y<525&&x>600||y>590&&y<880&&x<460||y>1000&&x>610)continue;at(x,y,0,.3+R()*.6,()=>path('M0 -17Q2 -2 12 0Q2 2 0 17Q-2 2 -12 0Q-2 -2 0 -17','white'))}
+txt('F R O N T E N D    •    A D V E N T U R E',540,49,19,'white')
+for(let [dy,f,s,w] of [[10,'#154697','#154697',22],[0,'white','white',15],[0,L(71,82,'#fff9ac','#ffcf30','#ff8c12'),'#983f16',6]])txt('前端工程师的进阶之路',540,145+dy,86,f,1000,'center',s,w)
+if(new URLSearchParams(location.search).get('preview')!=='1'){
+ let motion
+ function replay(){
+ if(motion)motion.cancel()
+ motion=c.animate([{transform:'scale(.94)',opacity:.2,filter:'brightness(1.5)'},{transform:'scale(.995)',opacity:1,offset:.62},{transform:'scale(1)',filter:'brightness(1)'}],{duration:950,easing:'ease-out'})}
+ c.style.cursor='pointer';c.onclick=replay;replay()
+}
+</script></html>

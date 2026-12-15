@@ -1,0 +1,12 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "skills": [
+    "game-ui-ux"
+  ],
+  "size": "1440 × 900",
+  "output": "HTML · Chrome 截图 · 特效定格",
+  "videoHash": "6e2a3f996193276badabcadd4364da6da319738d112be8fd005eef38ef905b0c",
+  "inputHash": "3bc85065b24b7dfd02d3f60a092cf06e514551a676f4573e85a04cd9bb31e148",
+  "previewHash": "b91f87c94a32904f400b57787235c20a0e64468f13c816d2c840c29fa5f1240d"
+}

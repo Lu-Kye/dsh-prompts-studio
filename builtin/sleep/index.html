@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>昨晚的睡眠地质层</title>
+<style>body{margin:0;background:#070d20;display:grid;place-items:center;height:100vh}canvas{width:min(100vw,80vh);height:auto}canvas.enter{animation:appear 1.5s cubic-bezier(.17,.76,.26,1) both}@keyframes appear{from{opacity:0;transform:scale(.89);filter:brightness(1.7)}65%{filter:brightness(1.15)}to{opacity:1;transform:scale(1);filter:brightness(1)}}</style>
+<canvas width="2160" height="2700"></canvas>
+<script>
+let c=document.querySelector('canvas').getContext('2d');c.scale(2,2)
+let seed=432,r=()=> (seed=seed*16807%2147483647)/2147483647
+function grad(g,s){let a=s.split(' ');a.forEach((x,i)=>g.addColorStop(i/(a.length-1),x));return g}
+let L=(x,y,u,v,s)=>grad(c.createLinearGradient(x,y,u,v),s),R=(x,y,d,s)=>grad(c.createRadialGradient(x,y,0,x,y,d),s)
+function draw(f,s,w=1){if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function box(x,y,w,h,b,...a){c.beginPath();c.roundRect(x,y,w,h,b);draw(...a)}
+function oval(x,y,w,h,...a){c.beginPath();c.ellipse(x,y,w,h,0,0,7);draw(...a)}
+function path(d,...a){let p=new Path2D(d);if(a[0]){c.fillStyle=a[0];c.fill(p)}if(a[1]){c.strokeStyle=a[1];c.lineWidth=a[2];c.stroke(p)}}
+function ball(x,y,w,h,s){c.save();c.translate(x,y);c.scale(w,h);oval(0,0,1,1,R(-.36,-.54,1.63,s));c.restore()}
+function tilt(x,y,t,fn){c.save();c.translate(x,y);c.rotate(t);fn();c.restore()}
+let milk='#ffffff #eff6ff #b1c1ee #7774b1 #e0ddff',skin='#ffeed9 #ffcb9d #ee866d #ac4d56 #ffbb8d',vio='#e4dcff #b49cff #7650de #383193 #a99bff',ink='#301b37'
+box(0,0,1080,1350,0,'#070d20')
+oval(540,673,540,540,R(540,673,540,'#234382 #14264a #0c1630 #070d20'))
+c.save();c.translate(543,1053);c.scale(1,.18);oval(0,0,470,470,R(0,0,470,'#a07affaa #5e50ff55 #070d2000'));c.restore()
+let glass=L(283,0,795,0,'#d7ffff91 #5271b541 #91dcff14 #5673b411 #eaffff35 #6c8bb939 #dafdffbf')
+path('M282 373 Q282 364 293 360 L380 325 H785 Q798 325 798 337 V1018 Q798 1027 788 1031 L706 1068 Q700 1072 690 1072 H294 Q282 1072 282 1060Z',glass,'#c8f6ff',3)
+path('M287 1048H697L795 1007V1025L699 1068H288Z',L(0,1045,0,1070,'#dfddff #7f79fb #323a87 #b9fcff'))
+function layer(y,h,fn){
+c.save();box(296,y,398,h,0);c.clip();fn();c.restore()
+c.save();c.translate(695,0);c.transform(.226,-.1,0,1,0,0);c.translate(-296,-y*0+30);box(296,y,398,h,0);c.clip();fn();box(296,y,398,h,0,'#080d4a69');c.restore()}
+layer(930,120,()=>{
+box(296,930,398,120,0,L(0,930,0,1050,'#34216b #a739fb #372088'))
+for(let i=0;i<54;i++)tilt(290+r()*430,1032+r()*55,(r()-.5)*1.24,()=>{
+let h=42+r()*102,w=12+r()*26
+c.scale(w,h);let d='M-1 0L-.8 -.72L0 -1L1 -.68L.8 0Z'
+path(d,L(-1,0,1,0,'#775aff #fadfff #a776ff #5a2bbd #a546ff'))
+path('M0 -1L-.24 -.61L1 -.68Z','#f6eaffb0')
+path('M-.24 -.61L1 -.68L.8 0L.12 0Z',L(0,-.65,0,0,'#5522c8 #bf57fe #260e76'))
+path('M-.8 -.72L-.24 -.61L.12 0Z','#ffffff7a')
+})
+for(let i=0;i<120;i++)oval(296+r()*398,930+r()*120,1.3,1.3,'#fff9')
+})
+layer(540,390,()=>{
+box(296,540,398,390,0,'#071475')
+for(let j=0;j<13;j++)for(let i=0;i<11;i++){
+let x=282+i*44+j%2*22+r()*10,y=526+j*35+r()*16,d=21+r()*13
+oval(x,y,d+7,d+7,R(x,y,d+7,'#020645 #03072b98 #070e5000'))
+ball(x,y,d,d,['#95e7ff #398aff #1945df #081984 #377dff','#b4fcff #4dbdff #0d6beb #0b299b #468dff','#6c9bff #305af5 #172aac #090e69 #2953ff'][Math.floor(r()*3)])
+oval(x-d*.38,y-d*.58,d*.14,d*.076,'#ffffff88')
+}
+})
+layer(390,150,()=>{
+box(296,390,398,150,0,L(0,390,0,540,'#41a8ed #7fe6ff #d5faff #6fafff'))
+for(let [x,y,s] of [[338,445,1],[610,433,.68],[472,496,1.1],[675,514,1],[300,547,.85]]){
+tilt(x,y,0,()=>{c.scale(s,s);for(let [u,v,d] of [[-43,0,25],[0,-10,38],[35,2,29],[5,7,31],[-24,8,24]])ball(u,v,d,d*.87,'#ffffff #f7ffff #d2edff #84b5f0')})}
+for(let i=0;i<20;i++){
+let x=296+r()*398,y=395+r()*140,d=3+r()*13
+oval(x,y,d,d,R(x-3,y-4,d*1.45,'#ffffff77 #a4caff33 #86a5ed77 #ffffffcc'),'#fff9',1)
+oval(x-d*.38,y-d*.45,d*.2,d*.13,'white')}
+})
+layer(375,15,()=>{box(296,375,398,15,0,L(0,375,0,390,'#ffcf74 #ff943c #d96020'))})
+path('M296 375L381 337H785L695 375Z',L(0,337,0,375,'#e9782b #ffc162 #ffdc82'))
+for(let i=0;i<5300;i++){let y=337+r()*53,x=296+r()*398+Math.max(0,(375-y)*2.27);oval(x,y,r()*1.6,.7,r()<.5?'#ffe9a880':'#b5451866')}
+box(285,365,421,700,12,L(285,0,706,0,'#fff9 #ffffff15 #ffffff00 #ffffff00 #ffffff07 #ffffff00 #ffffff00 #ccfaff44'),'#e2ffff99',2)
+for(let x of [288,294,695,701,790])box(x,375-(x===790?39:0),x===701?5:2,677,1,L(0,350,0,1030,'#fff #ffffff33 #efffffaa #fff4 #fff'))
+path('M285 367H701L795 328M701 368V1064L794 1024','#0000','#ecffffcc',3)
+oval(489,368,158,23,R(489,368,158,'#642233b0 #77203377 #862b2200'))
+// character
+c.lineCap='round'
+for(let a of [-1,1]){
+tilt(495+46*a,372,-a*.18,()=>{ball(0,0,37,54,vio);ball(0,35,28,37,milk);ball(0,55,34,31,milk);ball(0,62,24,19,vio)})}
+ball(495,309,89,75,vio);ball(495,321,58,47,milk)
+for(let a of [-1,1])tilt(495+82*a,321,-a*.36,()=>{ball(0,0,29,49,vio);ball(0,39,23,22,skin)
+if(a===1){box(-24,4,49,24,8,'#263151');box(-19,-3,38,37,11,'#091328','#9eacbd',3);oval(0,15,11,11,null,'#55ffbb',3);path('M0 8V15L6 17',null,'white',2)}})
+for(let x of [404,586]){ball(x,130,38,38,vio);ball(x,131,24,24,milk)}
+ball(495,197,137,120,vio);ball(495,207,119,98,milk);ball(495,211,107,87,'#ffedd5 #ffdeb7 #ffae82 #c96662 #ffbe8d')
+for(let x of [445,545]){oval(x,235,26,20,R(x,235,25,'#ff7679 #ff7c8566 #ff858000'));path('M'+(x-15)+' 211q14 15 29 0',null,ink,6)}
+path('M482 237q13 13 26 0',null,ink,4)
+path('M400 185Q427 117 517 131Q568 133 593 185Q558 184 531 151Q516 183 471 184L480 163Q449 186 400 185',L(0,130,0,185,'#603842 #291829'))
+tilt(649,87,.18,()=>{box(-34,-17,68,34,10,'#0b483e','#a2ffda',3);box(36,-6,5,13,2,'#abffdd');for(let i=0;i<4;i++)box(-28+i*15,-11,12,22,3,L(0,-11,0,11,'#daffad #4dff95 #1ac977'))})
+for(let [x,y,s] of [[308,176,11],[719,239,14],[751,208,5],[351,268,5],[239,671,6],[842,956,8]])tilt(x,y,0,()=>{c.scale(s,s);path('M0 -1.5Q.08 0 1 0Q0 .1 0 1.5Q-.1 0 -1 0Q0 -.1 0 -1.5','#fff5bf')})
+function label(t,x,y,size,color='white',weight=500){c.fillStyle=color;c.textAlign='center';c.font=weight+' '+size+'px "PingFang SC",sans-serif';c.fillText(t,x,y)}
+label('昨晚的睡眠地质层',540,1147,44,'#f0f4ff',700)
+label('总睡眠时长',341,1216,21,'#aab8db');label('7 小时 20 分',490,1218,29)
+box(610,1192,1,30,0,'#465072');label('睡眠评分',688,1216,21,'#aab8db');label('92',775,1219,34,'#75ffc2',700)
+;['清醒  10 分钟','REM  100 分钟','核心  260 分钟','深睡  80 分钟'].forEach((t,i)=>{let x=161+i*206;oval(x,1281,8,8,['#ffa34e','#8cecff','#3379ff','#aa67ff'][i]);label(t,x+84,1288,20,'#dae4ff')})
+
+if(new URLSearchParams(location.search).get('preview')!=='1'){
+onclick=()=>{let panel=c.canvas;panel.className='';void panel.offsetWidth;panel.className='enter'};onclick()}
+</script></html>

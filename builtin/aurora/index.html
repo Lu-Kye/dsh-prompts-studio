@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit FM · 2026 年度收听报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05050d;display:grid;place-items:center;height:100dvh;color:white;font-family:"Helvetica Neue","PingFang SC",Arial,sans-serif}
+main{width:min(100vw,177.7778dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 12%,#163b68aa,transparent 37%),radial-gradient(ellipse at 49% 90%,#571f9566,transparent 46%),#070815}
+canvas{position:absolute;width:100%;height:100%;inset:0}
+header,section,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center}
+header{top:5.5%;height:5%;gap:1cqw;font-size:1.85cqw;font-weight:650;letter-spacing:-.08cqw}
+header svg{width:3.35cqw}header span{border-left:1px solid #ffffff45;padding-left:1.6cqw;margin-left:.65cqw;font-size:1.15cqw;font-weight:450;letter-spacing:.12cqw}
+time{margin-left:auto;font:500 1cqw monospace;letter-spacing:.06cqw;color:#e5eaff}
+section{top:15%;bottom:9%;display:grid;grid-template-columns:43fr 57fr;grid-template-rows:54fr 46fr;gap:1.35cqw}
+article{position:relative;height:100%;background:linear-gradient(133deg,#ffffff14,#ffffff04 62%,#ffffff0a),#0c0c2390;border-radius:2cqw;border:1px solid #ffffff32;box-shadow:inset 0 1px #ffffff20,0 1cqw 3cqw #0003;backdrop-filter:blur(2cqw);padding:2cqw 2.35cqw;overflow:hidden}
+h2{font-size:1.32cqw;font-weight:550;margin:0;display:flex;align-items:center;gap:.7cqw;letter-spacing:.04cqw}
+h2 svg{width:1.6cqw;height:1.6cqw;fill:none;stroke:#c4b2ff;stroke-linecap:round;stroke-width:2}
+small{font:500 .85cqw Arial;letter-spacing:.12cqw;color:#c4c6df;margin-left:auto}
+strong{display:inline-block;font-size:4cqw;letter-spacing:-.18cqw;margin:.65cqw .65cqw 0 0;line-height:1.1}
+.unit{font-size:1.1cqw;color:#d6d7ea}.gain{font:600 1cqw Arial;color:#65fbde;margin-left:1.2cqw;background:#35ffd116;padding:.38cqw .62cqw;border-radius:2cqw}
+#plot{display:block;width:100%;height:47%;margin-top:.35cqw}
+.months{display:flex;justify-content:space-between;font: .86cqw Arial;color:#c0c1da}
+#ring{grid-area:1/2/3/3;background:radial-gradient(ellipse at 55% 46%,#3542a53d,#0b0c2099 67%),linear-gradient(140deg,#ffffff20,#ffffff05)}
+#ring h2{position:relative}
+.center{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center;font-size:1.02cqw;letter-spacing:.15cqw;color:#dddff8}
+.center b{display:block;font:600 3.4cqw "Helvetica Neue",Arial;letter-spacing:-.14cqw;color:white}
+#legend{position:absolute;bottom:6.5%;left:5%;right:5%;display:flex;justify-content:space-between}
+.item{font-size:1.02cqw;color:#e0e2fa;line-height:1.6}
+.item b{display:block;font-size:1.95cqw;color:#fff;letter-spacing:-.06cqw;margin-left:1.25cqw}
+i{display:inline-block;width:.63cqw;height:.63cqw;border-radius:50%;background:var(--c);box-shadow:0 0 .75cqw var(--c);margin-right:.62cqw}
+.row{display:flex;height:28%;align-items:center;font-size:1.13cqw;gap:1cqw}
+.row:first-of-type{margin-top:.7cqw}.rank{font:italic 600 1.02cqw Arial;color:#aaaeca}.row:first-of-type .rank{color:#d5b7ff}
+.row svg{width:2.76cqw;border-radius:50%}.row b{width:8cqw;font-weight:500}
+.bar{flex:1;height:.48cqw;background:#ffffff14;border-radius:1cqw}
+.bar div{border-radius:inherit;height:100%;background:linear-gradient(90deg,#8054ff,var(--c));box-shadow:0 0 .8cqw color-mix(in srgb,var(--c) 40%,transparent),inset 0 1px #ffffff70}
+.row em{width:4.5cqw;font:500 1cqw Arial;text-align:right;color:#dedff5}
+footer{bottom:3.35%;justify-content:space-between;font:500 .79cqw monospace;letter-spacing:.15cqw;color:#a7aacb}
+#torus{transform:translateY(-4%) scale(.87)}.center{top:42%}</style>
+<main>
+<canvas width="3200" height="1800" id="bg"></canvas>
+<header><svg viewBox="0 0 64 48" fill="none" stroke="white" stroke-width="4"><circle cx="32" cy="24" r="20"/><ellipse cx="32" cy="24" rx="32" ry="8" transform="rotate(-29 32 24)"/><circle cx="32" cy="24" r="4" fill="white"/></svg>Orbit FM<span>年度收听报告</span><time>2026.01.01　—　2026.12.31</time></header>
+<section>
+<article><h2><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-8v6"/></svg>播放趋势<small>全年收听时长</small></h2>
+<strong>32,480</strong><span class="unit">分钟</span><span class="gain">↗ 24.6%</span>
+<svg id="plot" viewBox="0 0 520 120" preserveAspectRatio="none"><defs><linearGradient id="line"><stop stop-color="#9864ff"/><stop offset=".52" stop-color="#759aff"/><stop offset="1" stop-color="#57ffef"/></linearGradient><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#58cbff" stop-opacity=".48"/><stop offset="1" stop-color="#7651ff" stop-opacity="0"/></linearGradient><path id="wave" d="M3 96 C25 96 30 64 50 64 S79 81 97 81 S126 43 144 43 S171 62 191 62 S215 30 238 30 S265 76 285 76 S313 56 332 56 S359 66 379 66 S406 35 426 35 S451 49 473 49 S501 12 517 12"/></defs>
+<path stroke="#ffffff26" stroke-dasharray="3 6" d="M0 20H520M0 60H520M0 100H520"/>
+<use href="#wave" fill="none" stroke="url(#line)" stroke-width="8" style="filter:blur(6px)"/>
+<use href="#wave" fill="none" stroke="url(#line)" stroke-width="3.6"/><circle cx="516" cy="12" r="5" fill="white" stroke="#51eaff" stroke-width="2"/></svg>
+<div class="months"></div></article>
+<article id="ring"><canvas id="torus" width="1600" height="1360"></canvas><h2><svg viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8Q21 3 14 2Z"/></svg>曲风分布<small>GENRE MIX</small></h2><div class="center"><b>8,642</b>总播放次数</div><div id="legend"></div></article>
+<article id="artists"><h2><svg viewBox="0 0 24 24"><path d="M3 20v-8h5v8m1 0V4h6v16m1 0V9h5v11M2 20h20"/></svg>年度艺术家<small>TOP 03</small></h2></article>
+</section><footer><span>ORBIT FM　 /　 LISTENING INSIGHTS</span><span>2026　✦　YEAR IN SOUND</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),tau=Math.PI*2;
+let c=bg.getContext('2d');c.scale(2,2);c.globalCompositeOperation='lighter';
+for(let j=0;j<3;j++)for(let i=0;i<160;i++){
+let t=i/160;c.beginPath();c.moveTo(-20,600-j*170+t*200);c.bezierCurveTo(560,700-j*400+t*160,970,1280-j*380-t*490,1650,230-j*130+t*210);c.strokeStyle=['#7731ef04','#ed477a03','#146bff04'][j];c.lineWidth=2+60*t*t;c.stroke()}
+for(let i=0;i<530;i++){c.fillStyle='#dcf0ff66';c.fillRect(Math.random()*1600,Math.random()*900,1,1)}
+$('.months').innerHTML=Array.from({length:12},(_,i)=>'<span>'+(i+1)+'月</span>').join('');
+let w=$('#wave').cloneNode();w.removeAttribute('id');w.setAttribute('d',w.getAttribute('d')+'V120H3Z');w.setAttribute('fill','url(#fill)');$('#plot').insertBefore(w,$('use'));
+let colors=['#a15aff','#388eff','#3cedeb','#ff866a'];
+['Luna Vale','霓虹海岸','Echo Park'].forEach((n,i)=>{
+artists.innerHTML+=`<div class="row"><span class="rank">0${i+1}</span><svg viewBox="0 0 48 48"><defs><linearGradient id="a${i}" x2=".6" y2="1"><stop stop-color="${colors[i]}"/><stop offset="1" stop-color="${['#ffafa2','#ff6fab','#3661ef'][i]}"/></linearGradient></defs><rect width="48" height="48" fill="url(#a${i})"/><circle cx="${[33,24,16][i]}" cy="17" r="11" fill="#fff2cc"/><path fill="#171535" d="${['M0 48Q2 38 12 36Q17 30 13 26Q9 9 21 7Q33 6 33 18L37 23L33 24L32 30L26 31Q25 36 44 43V48','M0 48V26L6 20V32H10V18H15V30H19L22 7L25 33H31V24H38V16H43V28H48V48','M0 42L8 28L13 31L28 16L37 29L43 24L48 30V48H0'][i]}"/></svg><b>${n}</b><div class="bar"><div style="width:${[100,78,61][i]}%;--c:${colors[i]}"></div></div><em>${[1286,1003,784][i].toLocaleString()} 次</em></div>`})
+let g=torus.getContext('2d');g.scale(2,2);g.translate(400,306);
+let start=3.57,parts=[42,28,18,12].map((n,i)=>{
+legend.innerHTML+='<div class="item"><i style="--c:'+colors[i]+'"></i>'+['电子','流行','独立','爵士'][i]+'<b>'+n+'%</b></div>';
+let a=start;start+=n*tau/100;return [a+.034,start-.034,colors[i]]});
+function arc([a,b,col],r,y,width,paint){g.beginPath();g.ellipse(0,y,r,r*.728,0,a,b);g.lineWidth=width;g.strokeStyle=paint;g.stroke()}
+g.lineCap='butt';
+for(let p of parts){g.shadowColor=p[2];g.shadowBlur=86;arc(p,253,19,110,p[2]);g.shadowBlur=0}
+for(let y=49;y>=0;y--)for(let p of parts){
+arc(p,253,y,122,p[2]);arc(p,253,y,123,'rgba(11,2,52,'+(.38+.32*Math.sin(y/49*Math.PI))+')');if(y>46)arc(p,253,y,123,'#ffffff40')}
+for(let p of parts){
+arc(p,253,0,124,'#ffffff99');arc(p,253,0,121,p[2]);
+for(let j=120;j>0;j--){let t=j/120;arc(p,253,-(1-t)*10,j,p[2]);arc(p,253,-(1-t)*10,j,'rgba(255,255,255,'+(.045+.45*Math.exp(-(((t-.91)*19)**2))+.16*(1-t))+')')}
+let l=g.createLinearGradient(-300,-130,300,150);['#fff1','#fff7','#fff0','#26045244','#fff0','#fff6','#fff0'].forEach((v,i)=>l.addColorStop(i/6,v));arc(p,253,0,120,l);
+arc(p,253,-1,122,'#ffffff09')}
+</script></html>

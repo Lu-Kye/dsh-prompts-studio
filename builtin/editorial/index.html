@@ -1,0 +1,109 @@
+<!doctype html><meta charset=utf-8><title>Roast • 咖啡烘焙图鉴</title>
+<style>*{margin:0}body{height:100vh;background:#f9efd8;display:grid;place-items:center}svg{width:min(100vw,80vh);display:block}text{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#211c19}text.serif{font-family:Georgia,"Times New Roman",serif;font-weight:900}</style>
+<svg viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="1080" height="1350" fill="#fff4da"/>
+<g id="art" stroke="#211c19" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" fill="none"></g>
+<rect width="1080" height="1350" filter="url(#paper)" opacity=".12" pointer-events="none"/>
+</svg>
+<script>
+const K='#211c19',W='#fff4da',R='#f7795e',M='#91ccab',G='#408e78',Y='#f5be42',B='#81acc2',O='#c06739',D='#72412e'
+let s=''
+function p(d,f='none',a=''){s+='<path d="'+d+'" fill="'+f+'" '+a+'/>'}
+function box(x,y,w,h,f,r=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>'}
+function e(x,y,a,b,f='none'){s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"/>'}
+function dot(x,y,a,f){e(x,y,a,a,f)}
+function at(x,y,t,fn){s+='<g transform="translate('+x+' '+y+') rotate('+t+')">';fn();s+='</g>'}
+function txt(t,x,y,h,b=700,a='start',f=K,cl='',spacing=0){s+='<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" stroke="none" font-size="'+h+'" font-weight="'+b+'" style="fill:'+f+';letter-spacing:'+spacing+'px" class="'+cl+'">'+t+'</text>'}
+function mid(t,x,y,h,b=700,f=K,cl=''){txt(t,x,y,h,b,'middle',f,cl)}
+function rule(y){p('M42 '+y+'H1038','none','stroke-width="5"')}
+function bean(x,y,a,t,f){at(x,y,t,()=>{e(0,0,a*.72,a,f);p('M0 -'+a+'C'+[-a*.67,-a*.32,a*.67,a*.32,0,a].join(' '),'none','stroke="'+(f===D?W:K)+'"')})}
+function cloud(x,y){at(x,y,0,()=>{p('M-58 0a11 11 0 0 1 0 -22h18a24 24 0 0 1 46 -8a18 18 0 0 1 30 8h17a11 11 0 0 1 0 22Z',W);p('M-29 11H9m10 0h8')})}
+function leaf(x,y,t,f){at(x,y,t,()=>{p('M0 0Q-42 -21 0 -62Q39 -22 0 0Z',f);p('M0 0V-46M0 -14l-10 -12M0 -25l9 -9')})}
+function branch(x,y,t){at(x,y,t,()=>{p('M0 0Q6 -46 -15 -124');for(let j=0;j<3;j++){leaf(-j*5,-23-j*35,-65+j*5,j%2?M:G);leaf(-j*5,-23-j*35,49+j*4,j%2?G:M)}for(let j=0;j<5;j++)dot(j%2*17-12,-47-j*14,11,R)})}
+function cup(x,y,f){at(x,y,0,()=>{e(41,-2,19,17,W);e(41,-2,10,9,W);p('M-41 -22H41Q42 28 12 30H-12Q-42 28 -41 -22Z',f);e(0,-22,41,9,W);e(0,-20,32,5,D);box(-51,30,102,9,W,5);for(let i=-1;i<=1;i++)p('M'+(i*16)+' -42q9 -8 0 -16t0 -16')})}
+rule(33)
+txt('关于咖啡烘焙的一切',43,89,35,900)
+box(44,110,327,44,R);mid('THE ROASTING GUIDE',207,140,22,900)
+txt('FIELD NOTES     /     NO. 06',45,187,17,800,'start',K,'',2)
+txt('Roast',1030,180,176,900,'end',K,'serif',-7)
+bean(452,111,46,31,O)
+for(let i of [-1,1])for(let j=-1;j<=1;j++)at(452,111,i*90+j*24,()=>p('M0 -56v-12'))
+box(43,214,994,318,'#fce6bc',12)
+dot(861,292,43,Y)
+for(let j=0;j<24;j++)at(861,292,j*15,()=>p('M0 -51v-'+(j%2?6:14)))
+cloud(159,286);cloud(720,291)
+p('M43 376L153 313L236 377L323 292L470 412L720 354L804 312L867 357L963 297L1037 345V485H43Z',B)
+p('M43 388Q198 327 365 412L654 428Q849 319 1037 380V501H43Z',M)
+for(let j=0;j<8;j++)p('M'+(680+j*44)+' 466Q'+(770+j*31)+' 395 '+(865+j*19)+' 368')
+for(let x of [88,137,179,208,875,914,988])at(x,440,0,()=>{box(-15,-86,30,69,G,15);p('M0 0V-62m0 25l8 -9')})
+box(44,460,992,61,O)
+for(let j=0;j<3;j++){p('M44 '+(475+j*17)+'H1036');for(let x=80+50*(j%2);x<1030;x+=105)p('M'+x+' '+(460+j*17)+'v15')}
+box(43,511,994,21,Y,6)
+for(let x of [278,774]){box(x,238,29,237,B);box(x-5,231,39,15,W,4);for(let j=0;j<3;j++)box(x-4,270+j*60,37,12,W,3)}
+p('M289 328H381V350H289Z M584 318H784V340H584Z',B)
+for(let x of [320,359,641,698,750])box(x,313+(x<400?10:0),11,32,W,3)
+box(336,328,316,160,R,23)
+box(308,462,377,32,D,6)
+box(328,475,31,30,K);box(617,475,31,30,K)
+box(459,269,63,66,B)
+p('M397 251H584L522 301H459Z',Y)
+for(let j=0;j<10;j++)bean(418+j*16,248-(j%3)*3,10,j*53,O)
+box(390,246,201,13,Y,5)
+dot(465,392,102,R);dot(465,392,88,Y);dot(465,392,69,D);dot(465,392,54,B)
+for(let j=0;j<12;j++)at(465,392,30*j,()=>dot(0,-78,4,W))
+for(let j=0;j<3;j++)for(let i=-2+j;i<=2-j;i++)bean(465+18*i,395+j*15,10,45+i*42,O)
+p('M425 369q13 -18 32 -19M438 372l9 -7')
+box(417,432,96,17,Y,5);box(455,413,20,29,W,5)
+dot(605,374,30,W);for(let j=-2;j<=2;j++)at(605,374,j*36,()=>p('M0 -23v4'))
+p('M605 374l11 -11');dot(605,374,4,K)
+for(let i=0;i<3;i++)dot(586+i*20,424,7,[M,Y,W][i])
+box(579,442,54,10,K,4)
+box(678,379,112,112,G,12)
+box(692,398,84,50,W,5)
+for(let j=0;j<5;j++)p('M'+(704+j*15)+' 409v28')
+box(632,454,211,43,B,8);e(737,454,106,22,W);e(737,454,91,14,D)
+for(let j=-4;j<=4;j++)bean(737+j*18,454,8,j*29,O)
+p('M657 452L813 456M735 447v-37');dot(735,449,9,Y)
+at(223,448,-6,()=>{p('M-38 -54L-51 -79H51L38 -54C73 -20 73 46 48 53H-48Q-78 47 -38 -54Z',Y);box(-44,-58,88,10,O,4);bean(0,0,28,36,M);p('M-45 30H45')})
+cup(895,451,W);branch(111,504,-5);branch(978,502,2)
+for(let x of [235,352,630,956])at(x,258+x%40,0,()=>p('M0 -12Q2 -1 10 0Q2 1 0 12Q-2 1 -10 0Q-2 -1 0 -12Z',W))
+rule(555);p('M540 555V870','none','stroke-width="4"')
+for(let j=0;j<2;j++)at(45+j*520,578,0,()=>{
+let f=j?B:Y
+box(0,0,211,40,f);mid(j?'DARK ROAST':'LIGHT ROAST',105,28,21,900)
+txt(j?'深度烘焙':'浅度烘焙',453,33,34,900,'end')
+at(94,162,j?8:-8,()=>{
+box(-72,-93,144,183,f,8);box(-72,-93,144,20,W,4);box(-72,70,144,20,W,4);p('M-66 -83H66M-66 80H66')
+box(-54,-50,108,102,W,5);bean(0,-9,28,34,j?D:O);mid(j?'DARK':'LIGHT',0,40,17,900)})
+bean(152,238,26,62,j?D:O);bean(47,251,23,-61,j?D:O)
+txt('示例出豆温度',217,89,20,600)
+txt(j?'230°C':'200°C',211,152,65,900,'start',K,'serif')
+p('M214 170H453')
+txt(j?'深褐色 · 油脂可见':'浅棕色 · 表面干爽',215,208,23)
+txt(j?'可可、焦糖、烤坚果':'柑橘、花香、茶感',215,250,23,500)
+})
+rule(870)
+box(44,894,342,41,M);mid('ROAST YIELD   /   出豆率',215,922,21)
+box(441,894,595,41,R);mid('BATCH LOG    /    单批烘焙记录',739,922,21)
+p('M413 870V1263','none','stroke-width="4"')
+for(let j=0;j<2;j++)at(116,1024+j*153,0,()=>{
+let v=j?81:86,t=2*Math.PI*v/100
+dot(0,0,64,W);p('M0 0V-64A64 64 0 1 1 '+64*Math.sin(t)+' '+(-64*Math.cos(t))+'Z',j?B:Y);dot(0,0,44,W);mid(v+'%',0,11,31,900,K,'serif')
+txt(j?'深烘':'浅烘',91,-8,29,900);txt(j?'失重 19%':'失重 14%',91,30,23,500)
+})
+for(let j=0;j<3;j++)for(let i=0;i<2;i++)at(451+i*304,959+j*100,0,()=>{
+if(j<2)p('M0 87H277')
+at(40,36,0,()=>{
+if(j===0){box(-29,-23,58,54,M,8);e(0,-22,29,9,W);bean(-8,-24,10,-35,G);bean(10,-24,10,40,G);p('M-19 9H19')}
+if(j===1){dot(0,4,31,i?B:Y);box(-9,-36,18,9,W,3);p('M0 -17V4L14 11');dot(0,4,3,K)}
+if(j===2){p('M-35 -6H35L22 31H-21Z',i?B:Y);for(let l=-1;l<=1;l++)bean(l*18,-14,13,30+l*38,i?D:O);box(-37,-10,74,10,W,3)}
+})
+txt((i?'深烘':'浅烘')+' · '+['生豆','时长','熟豆'][j],93,21,20,600)
+txt([['10 kg','10 kg'],['09:30','12:00'],['8.6 kg','8.1 kg']][j][i],91,66,40,900,'start',K,'serif')
+})
+rule(1263)
+txt('示例批次  /  出豆率 = 熟豆重量 ÷ 生豆重量 × 100%　 ·　 时长单位为分、秒',44,1297,19,700)
+txt('温度为出豆时的探针读数示例，随设备和测点而异。风味描述仅供对照。',44,1327,18,500)
+document.getElementById('art').innerHTML=s
+</script>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声场漫游® — SOUND WALK</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d2d2d0;height:100dvh;display:grid;place-items:center;color:#0b0b0c;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+main{width:min(100vw,80dvh);aspect-ratio:4/5;background:#faf9f5;container-type:inline-size;position:relative;overflow:hidden;box-shadow:0 1vw 4vw #0002;--blue:#153df0}
+header,section,aside,footer{position:absolute;left:5%;width:90%;display:flex;align-items:center;justify-content:space-between}
+header{top:3%;height:5%;border-bottom:.24cqw solid;padding-bottom:1.7cqw;font:bold 1.74cqw Arial;letter-spacing:.04cqw}
+header svg{width:6cqw}header span{display:flex;align-items:center;gap:1cqw}
+header b{font-size:1.76cqw;letter-spacing:.25cqw;margin-left:-3cqw}
+header em{font: bold 1.75cqw monospace}
+h1{position:absolute;top:10%;left:4%;margin:0;width:92%;font-size:22.9cqw;letter-spacing:-.02em;white-space:nowrap;line-height:1;font-weight:1000;-webkit-text-stroke:.45cqw;transform:scaleY(1.035)}
+section{top:29.3%;height:8%;border-bottom:.15cqw solid;padding-bottom:1cqw}
+section strong{font:900 8.35cqw/.9 "Arial Black",Arial;letter-spacing:-.07em;transform:scaleX(1.05);transform-origin:left}
+sup{font:normal 3.1cqw Arial;vertical-align:top;letter-spacing:0;margin-left:.6cqw}
+section svg{height:90%;color:var(--blue)}
+#art{position:absolute;top:37.3%;left:0;width:100%;height:40%}
+.vertical{position:absolute;top:40%;left:5%;writing-mode:vertical-rl;font:1.65cqw monospace;letter-spacing:.12cqw}
+.no{position:absolute;right:5%;top:40%;font:1.7cqw monospace;text-align:right}
+.script{position:absolute;right:8%;top:66%;transform:rotate(-13deg);color:var(--blue);font:italic 7.1cqw/1 "Brush Script MT","Snell Roundhand",cursive;letter-spacing:-.055em}
+aside{top:77%;border-top:.18cqw solid;height:6.6%;font:600 2cqw monospace}
+aside b{font:italic 3.1cqw Georgia;letter-spacing:-.05em}
+aside span:last-child{background:var(--blue);color:white;padding:.6cqw 1.5cqw}
+footer{bottom:0;left:0;width:100%;height:16.5%;background:#101011;color:#faf9f5;padding:2.5cqw 5cqw 2cqw}
+footer:before{content:"";position:absolute;inset:0 0 auto;height:.35cqw;background:repeating-linear-gradient(90deg,#faf9f5 0 1.1cqw,transparent 1.1cqw 2cqw)}
+footer div{display:flex;flex-direction:column;gap:1.1cqw}
+footer span{font:1.65cqw monospace;display:flex;justify-content:space-between}
+footer strong{font:bold 8.45cqw/.96 Arial;letter-spacing:-.065em}
+footer svg{width:28cqw;height:8.25cqw}
+footer div:last-child{border-left:1px dashed #fff9;padding-left:4cqw}
+main:before,main:after{content:"";position:absolute;width:3.8cqw;height:3.8cqw;border-radius:50%;background:#d2d2d0;top:calc(83.5% - 1.9cqw);left:-1.9cqw;z-index:2}
+main:after{left:auto;right:-1.9cqw}
+</style>
+<main>
+<header><span><svg viewBox="0 0 50 26" stroke="currentColor" stroke-width="4"><path d="M2 10v6m6-11v16m6-21v26m6-23v20m6-15v10m6-15v20m6-23v26m6-19v12"/></svg>SH / 26</span><b>上海夜间声音艺术节</b><em>[ 入场券 ]　01</em></header>
+<h1>声场漫游</h1>
+<section><strong>SOUND WALK<sup>®</sup></strong><svg viewBox="0 0 134 80" stroke="currentColor" stroke-width="9" fill="none"><path d="M39 0V80M0 40H78M11 12L67 68M11 68L67 12M84 62L127 19M86 19H127V60"/></svg></section>
+<svg id="art" viewBox="0 0 800 400" fill="none">
+<g stroke="#153df0" stroke-width="2"><ellipse cx="400" cy="204" rx="368" ry="79" transform="rotate(-17 400 204)" stroke-dasharray="4 5"/><path d="M40 358h26m-13-13v26M730 305h26m-13-13v26"/></g>
+<g id="sound" stroke="#0b0b0c" stroke-width="1.55"></g>
+<path d="M53 298C47 407 734 199 752 104" stroke="#153df0" stroke-width="3"/>
+<circle cx="155" cy="331" r="10" fill="#153df0"/><circle cx="751" cy="106" r="7" fill="#153df0"/>
+</svg>
+<div class="vertical">31°13′N　121°28′E　　＋</div><div class="no">[ 01 — 01 ]<br>ADMIT ONE</div><div class="script">Shanghai</div>
+<aside><span>19:30　⟶　23:00</span><b>@ West Bund</b><span>CHECK IN　↘</span></aside>
+<footer><div><span>DATE　 /　活动日期 <b>FRI　→</b></span><strong>2026.09.18</strong></div><div><svg id="barcode" viewBox="0 0 224 66" preserveAspectRatio="none"></svg><span>SW　 026　 0918　 001</span></div></footer>
+</main><script>
+let paths='';
+for(let i=0;i<171;i++){
+let t=i/170,x=103+594*t,y=213-75*Math.sin(2*Math.PI*t+.1)-30*t,angle=48*Math.cos(2*Math.PI*t)-16,rx=32+49*Math.sin(Math.PI*t)**2,ry=35+101*Math.sin(Math.PI*t)**.8+28*Math.sin(5*Math.PI*t);
+paths+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+angle+' '+x+' '+y+')"/>'}
+document.getElementById("sound").innerHTML=paths;
+let bars='';for(let i=0,k=3;i<224;){k=k*17%127;let w=1+k%5;bars+='<rect x="'+i+'" width="'+w+'" height="66" fill="#faf9f5"/>';i+=w+1+k%3}document.getElementById("barcode").innerHTML=bars
+</script></html>

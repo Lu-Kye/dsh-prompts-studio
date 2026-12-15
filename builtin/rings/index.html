@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>层叠</title>
+<style>*{margin:0}body{background:#e8e8e6;display:grid;height:100dvh;place-items:center}canvas{width:min(100vw,160vh);height:auto;cursor:pointer}</style>
+<canvas width="2880" height="1800" aria-label="文化基石、流程体系、战略愿景，三层磨砂玻璃圆环"></canvas>
+<script>
+const screen=document.querySelector('canvas'), c=screen.getContext('2d'),tau=2*Math.PI;
+function layer(w,h){let a=document.createElement('canvas');a.width=w*2;a.height=h*2;let x=a.getContext('2d');x.scale(2,2);return x}
+function grad(g,...colors){colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+function ellipse(x,r,y,k=.263){let p=new Path2D;p.ellipse(0,y,r,r*k,0,0,tau);return p}
+function paint(x,p,f){x.fillStyle=f;x.fill(p,'evenodd')}
+function line(x,p,f,w=1){x.strokeStyle=f;x.lineWidth=w;x.stroke(p)}
+function haze(x,y,w,h,color){x.save();x.translate(0,y);x.scale(w,h);let g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore()}
+const bg=layer(1440,900);
+bg.fillStyle=grad(bg.createLinearGradient(0,0,0,900),'#dedfdf','#e9e9e7','#ececea','#dadbd9');bg.fillRect(0,0,1440,900);
+bg.translate(720,0);bg.translate(-360,0);haze(bg,335,1060,800,'#ffffffe0');
+let seed=819;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function grain(x,str){let a=x.getImageData(0,0,x.canvas.width,x.canvas.height),d=a.data;for(let i=0;i<d.length;i+=4){let n=(rand()+rand()-1)*str;for(let j=0;j<3;j++)d[i+j]+=n}x.putImageData(a,0,0)}
+grain(bg,4);
+const rings=[
+[365,568,'文化基石','873e30 be6047 df896b d27454 bf5638 ac4329 973921 8d3928 a84e39 de8262 95402d','ffc6a6 e79978 c56b50','782e22'],
+[310,377,'流程体系','b17660 e6aa8b f7d1af f3bf9f e6a584 d98e6b cb805e c27a59 d59879 f3c7a7 b27c62','fff2d9 f8d3b4 e4a386','9b513b'],
+[255,198,'战略愿景','b6a898 ece2d4 fffef6 fffbef f7f1e6 eee5d7 e5d9c7 ded0bd ebe0ce fffaf0 c5b9aa','ffffff fffcf3 e7dac8','97836f']
+].map(([r,y,label,palette,top,dark],i)=>{
+let x=layer(800,400);x.translate(400,115);
+let h=136-i*5,b=r*.263,a=r*.55,colors=palette.split(' ').map(v=>'#'+v),t=top.split(' ').map(v=>'#'+v);
+dark='#'+dark;
+let side=new Path2D;side.ellipse(0,4,r,b,0,Math.PI,tau);side.lineTo(r,h);side.ellipse(0,h,r,b,0,0,Math.PI);side.closePath();
+paint(x,side,grad(x.createLinearGradient(-r,0,r,0),...colors));
+x.save();x.clip(side);
+for(let j=-r;j<r;j+=.5){
+let f=Math.sqrt(1-(j/r)**2),v=b*f;
+x.fillStyle=grad(x.createLinearGradient(0,v,0,v+h),'#fff9ee92','#fff7ee24','#ffffff08','#ffffff00','#56180509','#612d1917',dark+'69');x.fillRect(j,0,.62,v+h+1);
+}
+for(let [off,w,col] of [[-7,12,'#fff5e520'],[-3,4,'#fff6ec52'],[-1,1.6,'#fff9f898'],[-12,1,'#fff6ee35']]){
+let p=new Path2D;p.ellipse(0,h+off,r,b,0,0,Math.PI);line(x,p,col,w)}
+x.restore();
+let face=ellipse(x,r,0),hole=ellipse(x,a,0);face.addPath(hole);
+paint(x,face,grad(x.createLinearGradient(-r*.52,-b,r*.34,b),...t));
+x.save();x.clip(hole);paint(x,hole,grad(x.createLinearGradient(-a,0,a,0),colors[8],dark,colors[6],colors[4],colors[2]));
+paint(x,hole,grad(x.createLinearGradient(0,-a*.263,0,a*.263),'#ffffff50','#ffffff00','#48201064'));
+x.restore();
+line(x,hole,dark+'50',3);line(x,ellipse(x,a+2,1),'#fffdf1ae',1.8);
+line(x,ellipse(x,r-1,0),'#fffdf2ba',2);line(x,ellipse(x,r-5,-1),'#ffffff64',1);
+for(let j=0;j<260;j++)line(x,ellipse(x,a+rand()*(r-a),0),'#ffffff0b',.45);
+grain(x,16);
+return {r,y,label,h,b,x,dark}
+});
+c.scale(2,2);c.translate(720,0);
+function stamp(o,y,theta){
+c.drawImage(o.x.canvas,-400,y-115,800,400);
+c.save();c.translate(0,y);let r=o.r;
+let dx=r*Math.sin(theta+.52);
+let g=c.createLinearGradient(dx-70,0,dx+70,0);grad(g,'#ffffff00','#ffffff1d','#ffffff00');
+let path=new Path2D;path.ellipse(0,3,r,o.b,0,0,Math.PI);path.lineTo(-r,o.h-5);path.ellipse(0,o.h-5,r,o.b,0,Math.PI,0,true);path.closePath();paint(c,path,g);
+c.textAlign='center';c.textBaseline='middle';c.font='600 34px "PingFang SC","Microsoft YaHei",sans-serif';
+[...o.label].forEach((v,j)=>{let angle=theta+(j-1.5)*49/r;if(Math.cos(angle)<=0)return;
+c.save();c.translate(r*Math.sin(angle),o.b*Math.cos(angle)+o.h*.49);c.transform(Math.cos(angle),-.263*Math.sin(angle),0,1,0,0);
+c.fillStyle=o.r<300?'#ffffffaa':'#61231160';c.fillText(v,0,1.5);c.fillStyle=o.r<300?'#846c57':'#fffcf3';c.fillText(v,0,0);c.restore()});c.restore()}
+function frame(t){
+c.drawImage(bg.canvas,-720,0,1440,900);
+let ys=rings.map((o,i)=>o.y-46*Math.sin(Math.PI*Math.max(0,Math.min(1,(t-i*2.5)/4)))**2);
+haze(c,738,529,117,'#6f503f54');haze(c,728,409,108,'#612d1f73');
+c.save();c.translate(0,1610);c.scale(1,-1);c.globalAlpha=.13;c.filter='blur(20px)';stamp(rings[0],ys[0],0);c.restore();
+rings.forEach((o,i)=>{
+let p=Math.max(0,Math.min(1,(t-i*2.5)/4)),a=2*Math.PI*(p-Math.sin(tau*p)/tau);
+if(i){c.save();c.translate(0,ys[i-1]);c.clip(ellipse(c,rings[i-1].r,0));c.globalAlpha=.78-(o.y-ys[i])*.009;haze(c,0,o.r*1.23,o.b*1.3,'#472211cf');c.restore()}
+stamp(o,ys[i],i==1?-a:a)
+})}
+let start,id;function play(now){if(!start)start=now;frame(((now-start)/1000)%10.5);id=requestAnimationFrame(play)}
+onclick=()=>{cancelAnimationFrame(id);start=0;play(performance.now())};
+if(new URLSearchParams(location.search).get('preview')=='1')frame(0);else play(performance.now());
+</script></html>
