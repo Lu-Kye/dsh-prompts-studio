@@ -1,79 +1,75 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>The keynote — BY guizang</title>
-<style>*{margin:0}body{background:black;height:100dvh;display:grid;place-items:center}canvas{width:min(100vw,177.777778vh);height:auto;cursor:pointer}</style>
-<canvas width="2400" height="1350" aria-label="The keynote BY guizang. Press 1 to 5 to switch layouts. Click to replay."></canvas>
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光的回声 · 07</title>
+<style>
+  body { margin:0; height:100dvh; display:grid; place-items:center; background:#050719; color:#fff4e5 }
+  main { position:relative; container-type:inline-size; width:min(100vw,177.778dvh); aspect-ratio:16/9; overflow:hidden;
+    background:radial-gradient(ellipse at 88% 55%,#342357,#101339 40%,#03081e 80%); cursor:pointer }
+  canvas { width:100%; height:100%; position:absolute; inset:0 }
+  header { position:absolute; top:12%; left:8%; display:flex; gap:1.5cqw; align-items:center; font:500 1.25cqw monospace; letter-spacing:.12em }
+  header::before { content:""; height:2px; width:4cqw; background:currentColor }
+  h1 { position:absolute; top:31%; left:7.4%; font:600 8.6cqw/1.2 "PingFang SC",sans-serif; margin:0; letter-spacing:.06em }
+  small { display:block; margin:1.8cqw 0 0 .6cqw; font:400 1.6cqw Arial,sans-serif; letter-spacing:.51em }
+</style>
+<main>
+  <canvas width="1600" height="900" aria-hidden="true"></canvas>
+  <header>07</header>
+  <h1>光的回声<small>ECHOES OF LIGHT</small></h1>
+</main>
 <script>
-const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),pi=Math.PI,T=2*pi,{sin,cos,abs}=Math;
-c.scale(1.5,1.5);
-function gradient(x,y,u,v,stops){let g=c.createLinearGradient(x,y,u,v);for(let [k,f] of stops)g.addColorStop(k,f);return g}
-function fill(p,f){c.fillStyle=f;c.fill(p,'evenodd')}
-function stroke(p,f,w){c.strokeStyle=f;c.lineWidth=w;c.stroke(p)}
-function path(pts,close=true){let p=new Path2D;pts.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));if(close)p.closePath();return p}
-const letters={
-T:[84,'M1 0H83V16H51V100H33V16H1Z'],
-h:[73,'M8 0H25V39C38 22 68 28 68 56V100H51V61C51 40 25 40 25 60V100H8Z'],
-e:[75,'M71 71H21C24 89 47 92 58 79L68 89C48 114 4 102 4 66C4 18 78 16 71 71ZM21 58H55C52 39 25 39 21 58Z'],
-k:[72,'M8 0H25V59L50 31H71L41 63L72 100H50L25 69V100H8Z'],
-y:[72,'M0 31H19L37 77L55 31H73L42 104Q33 130 10 128L7 113Q22 114 28 98Z'],
-n:[74,'M7 31H24V39C40 21 68 30 68 57V100H51V61C51 40 24 40 24 60V100H7Z'],
-o:[81,'M4 66A36.5 36.5 0 1 0 77 66A36.5 36.5 0 1 0 4 66M21 66A19.5 20.5 0 1 0 60 66A19.5 20.5 0 1 0 21 66'],
-t:[50,'M14 11H31V31H48V46H31V100H14V46H1V31H14Z'],
-' ':[30,'']};
-function title(){
-let str='The keynote',w=[...str].reduce((v,a)=>v+letters[a][0],0);
-c.save();c.translate(800,98);c.scale(1.08,1.08);c.translate(-w/2,0);
-for(let a of str){let [d,p]=letters[a];fill(new Path2D(p),gradient(0,0,0,135,[[0,'#ffffff'],[.63,'#f6f7ff'],[1,'#c9ceef']]));c.translate(d,0)}c.restore();
-c.save();c.font='500 25px "Avenir Next",Arial,sans-serif';c.letterSpacing='2.2px';c.textAlign='center';c.fillStyle='#c4c6d7';c.fillText('BY guizang',800,277);c.restore()}
-function card(i,t,v){
-let u=i/8,z=t+u*3.2,m=abs(u),dx=i*77,cy=585,h=362,w=129,r=0,d=0;
-switch(v){
-case 1: case 2:
-let a=v===1?u:-u;
-cy+=62*sin(a*2.05)-29*cos(a*2.75);h+=43*cos(a*3.1+.7);
-r=(v===1?1:-1)*(-.29+.17*sin(2*a));d=45*cos(2.4*u+.3);break;
-case 3:cy+=40*cos(3*u);r=.36*u;h+=56*cos(3*u);d=-49*u;break;
-case 4:dx=i*63;r=u*.99;cy+=96*(1-cos(r))-8;h=430;w=121;d=-18*u;break;
-case 5:cy+=44*cos(i*pi)+34*sin(3*u);r=-.18+.16*cos(i*pi);d=55*sin(u*3.5);h=330;break}
-let wave=v===3?t+m*3:z;
-cy+=11*sin(wave);dx+=v===3?u*8*cos(wave):7*cos(wave);r+=.035*sin(wave)*(v===3?u:1);w+=11*sin(wave+.5);
-c.save();c.translate(800+dx,cy);c.rotate(r);
-let l=-w/2,b=w/2,y=-h/2,H=h/2;
-let A=[l,y-d/2],B=[b,y+d/2],C=[b,H+d/2],D=[l,H-d/2],p=path([A,B,C,D]);
-let hue=237-26*u+7*sin(wave),color=(bright,alpha=1,offset=0)=>'hsla('+(hue+offset)+',100%,'+bright+'%,'+alpha+')';
-let face=gradient(l,0,b,0,[[0,color(51,.85)],[.025,color(34,.84)],[.105,color(20,.81)],[.36,color(7,.87)],[.72,color(16,.69)],[.955,color(44,.62)],[1,color(69,.83)]]);
-fill(p,face);
-c.save();c.clip(p);
-let sh=51*sin(wave-1.5),sk=d/w-.26;
-let sweep=(Y,k,stops)=>gradient(0,Y-k/2, -sk*k/(1+sk*sk),Y-k/2+k/(1+sk*sk),stops);
-fill(p,sweep(sh,490,[[0,color(77,.83)],[.18,color(52,.25)],[.41,'#00000a98'],[.66,'#000006cc'],[.88,color(32,.3)],[1,color(68,.77)]]));
-c.globalCompositeOperation='lighter';
-let light=sin(wave)*.5+.5,beam=86*sin(3.6*u+t)-28;
-fill(p,sweep(beam,238,[[0,color(20,0)],[.22,color(42,.09)],[.47,color(60,.28+light*.19)],[.49,color(75,.29)],[.51,color(55,.15)],[.8,color(31,.11)],[1,color(21,0)]]));
-fill(p,gradient(l,y,b,H,[[0,color(75,.28)],[.14,color(65,.02)],[.35,color(33,0)],[.78,color(25,.13)],[1,color(68,.35)]]));
-let q=l+18+light*(w-39);
-fill(p,gradient(q-42,0,q+42,0,[[0,color(35,0)],[.46,color(61,.09)],[.5,color(74,.13)],[1,color(42,0)]]));
-for(let j=0;j<2;j++){
-let X=j?b:l,Y=j?beam:H*.56*sin(wave);
-let g=c.createRadialGradient(X,Y,0,X,Y,128);g.addColorStop(0,color(71,.55));g.addColorStop(.22,color(53,.31));g.addColorStop(1,color(35,0));fill(p,g)}
-c.restore();
-let rim=gradient(0,y,0,H,[[0,'#edefff'],[.12,color(71)],[.35,color(52,.59)],[.61,color(80,.89)],[.8,color(48,.67)],[1,'#b4d5ff']]);
-stroke(p,rim,1.35);
-for(let [a,b] of [[A,B],[B,C],[D,C]]){
-let edge=path([a,b],false);
-c.shadowBlur=10;c.shadowColor=color(55);
-stroke(edge,gradient(...a,...b,[[0,color(90,.82)],[.25,color(62,.8)],[.35+.5*light,'#f6ffff'],[1,color(66,.58)]]),1.6);
-c.shadowBlur=0;c.save();c.translate(-2,2);stroke(edge,color(76,.39),.9);c.restore()}
-c.restore()}
-let params=new URLSearchParams(location.search),v=Number(params.get('v'))||1;
-if(![1,2,3,4,5].includes(v))v=1;
-let order=Array.from({length:17},(_,j)=>j-8);
-function render(t){
-c.fillStyle='#000';c.fillRect(0,0,1600,900);
-let seq=order.slice();if(v===2)seq.reverse();if(v===3||v===4)seq.sort((a,b)=>abs(b)-abs(a));if(v===5)seq.sort((a,b)=>abs(a%2)-abs(b%2));
-for(let i of seq)card(i,t,v);title()}
-let start,id,still=params.get('preview')==='1';
-function tick(now){render(T*((now-start)%5000)/5000);id=requestAnimationFrame(tick)}
-function reset(){cancelAnimationFrame(id);start=performance.now();if(still)render(1.06);else tick(start)}
-onclick=()=>{still=false;reset()};
-onkeydown=e=>{if(/^[1-5]$/.test(e.key)){v=+e.key;reset()}};
-reset()
-</script></html>
+const ctx = document.querySelector("canvas").getContext("2d");
+const cycle = 12000;
+function draw(time) {
+  const t = time / cycle * Math.PI * 2;
+  ctx.clearRect(0, 0, 1600, 900);
+  ctx.globalCompositeOperation = "lighter";
+  for (let layer = 0; layer < 2; layer++) {
+    const ink = ctx.createLinearGradient(260, 860, 1550, 180);
+    const colors = layer ? ["#fa4772", "#ff7a3a", "#ffd5ac", "#ff7245", "#ffb858"] :
+      ["#5349fa", "#9753ff", "#683ff4", "#9366fb", "#3b5cda"];
+    colors.forEach((color, index) => ink.addColorStop(index / 4, color));
+    ctx.strokeStyle = ink;
+    for (let i = 0; i < 164; i++) {
+      const v = i / 163;
+      const s = Math.sin(t + v*3.4 + layer);
+      const w = Math.cos(t - v*3);
+      ctx.globalAlpha = .1 + .21 * (1-v) + (i%11 === 0 ? .22 : 0);
+      ctx.lineWidth = i%11 === 0 ? 1.45 : .85;
+      ctx.beginPath();
+      ctx.moveTo(-60, 750 + 220*v + layer*50 + 34*s);
+      ctx.bezierCurveTo(555, 540 + 530*v + w*125, 800, 1230 - 520*v + 120*s,
+                        1110 + v*110, 380 + 340*v - layer*95 + 70*w);
+      ctx.bezierCurveTo(1310 + 190*s, -250 + 330*v + layer*470, 1440 + 320*v,
+                        560 - v*660 + 120*w, 1720, 90 + v*480 + 150*s);
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+let time = 0, last = 0, request;
+function tick(now) {
+  if (last) time = (time + now - last) % cycle;
+  last = now;
+  draw(time);
+  request = requestAnimationFrame(tick);
+}
+function toggle() {
+  if (request) {
+    cancelAnimationFrame(request);
+    request = last = 0;
+  } else request = requestAnimationFrame(tick);
+}
+draw(0);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    !new URLSearchParams(location.search).has("preview")) toggle();
+document.querySelector("main").onclick = toggle;
+addEventListener("keydown", event => {
+  if (event.code === "Space" && !event.repeat) {
+    event.preventDefault();
+    toggle();
+  }
+});
+</script>
+</html>

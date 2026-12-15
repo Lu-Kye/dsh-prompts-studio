@@ -68,12 +68,12 @@
     "title": "票据风封面海报",
     "category": "设计",
     "tags": [
-      "网格排版",
-      "条形码",
-      "中英混排"
+      "中英混排",
+      "声波",
+      "条形码"
     ],
-    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/票据风封面海报.md",
-    "brief": "文案为「声场漫游」 SOUND WALK，上海夜间声音艺术节入场券，2026.09.18，纵向 4:5，黑白配一点钴蓝。\n将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+    "source": null,
+    "brief": "交付一份可在浏览器离线打开的单文件 HTML。只使用原生 CSS、SVG 或 Canvas 绘制。"
   },
   {
     "id": "relic",
@@ -117,11 +117,12 @@
     "title": "屏幕使用时长",
     "category": "UI",
     "tags": [
-      "Octane Render",
-      "生命生态系统"
+      "糖果小镇",
+      "时长气泡",
+      "微缩立体"
     ],
-    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/屏幕使用时长可视化海报.md",
-    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。\n用虚构的一天屏幕使用数据设计，竖版。"
+    "source": null,
+    "brief": "交付一份可在浏览器离线打开的单文件 HTML。只使用原生 CSS、SVG 或 Canvas 绘制。"
   },
   {
     "id": "board",
@@ -164,10 +165,10 @@
     "tags": [
       "亚克力",
       "荧光蓝",
-      "光线追踪"
+      "折射光"
     ],
-    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/社交媒体信息展示卡片.md",
-    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+    "source": null,
+    "brief": "交付一份可在浏览器离线打开的单文件 HTML。只使用原生 CSS、SVG 或 Canvas 绘制。"
   },
   {
     "id": "museum",
@@ -209,12 +210,12 @@
     "title": "动态演讲背景",
     "category": "动效",
     "tags": [
+      "光带",
       "循环动画",
-      "动态图形",
-      "黑色背景"
+      "午夜蓝"
     ],
-    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/Video/动态PPT背景与循环动画.md",
-    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+    "source": null,
+    "brief": "交付一份可在浏览器离线打开的单文件 HTML。只使用原生 CSS、SVG 或 Canvas 绘制。"
   },
   {
     "id": "sleep",
@@ -245,11 +246,12 @@
     "title": "概念涂鸦图",
     "category": "设计",
     "tags": [
-      "hand-drawn",
-      "doodle-style"
+      "涂鸦",
+      "方格笔记",
+      "荧光笔"
     ],
-    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/一图读懂概念涂鸦图.md",
-    "brief": "将上述视觉要求实现为可直接打开的单文件 HTML，使用 CSS、SVG 或 Canvas 绘制，缺少输入时使用原创示例内容。"
+    "source": null,
+    "brief": "交付一份可在浏览器离线打开的单文件 HTML。只使用原生 CSS、SVG 或 Canvas 绘制。"
   },
   {
     "id": "slides",
@@ -267,11 +269,11 @@
     "title": "果冻图标",
     "category": "生图",
     "tags": [
-      "阴影",
-      "底座",
-      "3D"
+      "3D",
+      "果冻",
+      "焦散"
     ],
-    "source": "https://github.com/op7418/guizang-s-prompt/blob/f6ced226627e7175120f19f6e278b592209ab72f/image/3D果冻图标.md",
-    "brief": "不依赖参考图，使用原创橘红渐变果冻相机图标，珊瑚橙色背景，正方形。"
+    "source": null,
+    "brief": ""
   }
 ]

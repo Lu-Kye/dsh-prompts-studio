@@ -1,1 +1,3 @@
-Help me generate multiple 16:9 doodle-style images to explain the concept of "futures" to middle school students. The images should have a consistent colorful, thick-pencil hand-drawn style, be rich in information, feature English text, use solid color backgrounds, have outlines around the cards, and include uniform titles, similar to a PowerPoint presentation.
+用一页横向方格笔记解释「三角形的面积为什么要除以二」。在纸上用深蓝色粗笔画一个橘色三角形，标出底和高，补上直角记号。右边再画一份同样的三角形，复制并旋转半圈，拼成一整块平行四边形，用薄荷绿区分第二块。两幅涂鸦之间画一根手绘弯箭头。把「三角形面积 = 底 × 高 ÷ 2」写在下方的荧光笔色带上。
+
+用可拖动的顶点让学生调整斜边，底和高保持不变。让两幅图同步变化，给出一组具体的长度和面积示例。采用 16:10 横版布局，让标题、尺寸与公式在缩略图中也清晰。图形、纸张和笔迹均用代码绘制。

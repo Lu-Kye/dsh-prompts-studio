@@ -1,15 +1,15 @@
 {
   "model": "gpt-6.3-astra",
-  "effort": "medium",
+  "effort": "xhigh",
   "skills": [],
   "size": "1440 × 900",
-  "output": "HTML · Chrome 截图",
-  "inputHash": "f88c5eed203deeb19f9f21f48509f4248edd336ac5c8d18f7ceffa83d07b2a8c",
-  "previewHash": "694eba3fe232e689767150122e3fa36445b52af39cf2999695fa5864aba1e7a8",
+  "output": "HTML · Chrome 截图 · 虚构角色 · 本次改版",
   "usage": {
-    "inputTokens": 179732,
-    "cachedInputTokens": 169088,
-    "outputTokens": 11204,
-    "batchSize": 3
-  }
+    "inputTokens": 128304,
+    "cachedInputTokens": 127618,
+    "outputTokens": 880,
+    "batchSize": 1
+  },
+  "inputHash": "27839a2ec0a57b34af48990c8da9e4308c6e6ba1d0b14f5ae12d55fb52dca4be",
+  "previewHash": "91bb4e8aa0d66bb58e8469d9a46c00573d6f192df2d2c68723d5b8c89402639b"
 }

@@ -303,8 +303,6 @@ function Detail({ x, close, text, edit, input }) {
     if (!value) return;
     let next = text.replaceAll(field, () => value);
     if (field === "[城市名称]") next = next.replace("城市名称为杭州，", "");
-    if (x.id === "ticket")
-      next = next.replace(/文案为「声场漫游」.*?，纵向/, "纵向");
     edit(next);
     setField(null);
     say("参数已更新，请核对文末补充");

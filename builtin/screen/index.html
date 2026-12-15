@@ -79,26 +79,42 @@ path('M-24 -20L0 -170L24 -20M-17 -52L14 -86H-14L17 -52Z',null,'#eaffff',4)
 for(let r of [27,51,75]){g.beginPath();g.arc(0,-152,r,-2.38,-.76);paint(null,'#5681de',16);paint(null,'#faffff',10)}
 jelly(0,-152,12,12,...gold)})}
 signal(663,596)
-tower(506,795,180,202,mint,'微信')
+tower(506,795,180,202,mint,'通信')
 function rainbow(p){
 for(let [i,a] of ['#6a51bd','#fc6fa9','#ffd757','#6effca','#81cbff','#ffffff'].entries())at(0,9-i*4,0,1,()=>path(p,null,a,15-i*1.7))}
 let roads=['M283 647C381 646 333 477 438 479','M588 554C715 559 655 693 813 694','M280 759C337 874 444 793 545 901','M706 942Q821 942 825 791']
 roads.slice(0,2).forEach(rainbow)
-tower(248,845,112,176,pink,'哔哩哔哩')
-tower(823,806,77,168,gold,'淘宝')
+tower(248,845,112,176,pink,'影像')
+tower(823,806,77,168,gold,'购物')
 roads.slice(2).forEach(rainbow)
 path('M869 924Q768 827 698 871T529 781',null,'#5d538f',19);path('M869 921Q768 824 698 868T529 778',null,'#bddeff',7)
-tower(633,979,48,162,ruby,'网易云音乐')
+tower(633,979,48,162,ruby,'音乐')
 function logo(x,y,a,i,time){
 at(x,y,0,i===0?1.19:1,()=>{
 shade(-63,-62,126,118,33,a,8)
 if(i===0){
-for(let [u,v,k] of [[-12,-10,1],[20,15,.79]])at(u,v,0,k,()=>{path('M-26 19L-31 37L-6 24','white');e(0,1,39,32,'white','#13b975',2);for(let j of [-1,1])e(j*14,-5,4,5,'#139473')})}
+  for(let dir of [-1,1])at(0,0,0,1,()=>{
+    g.scale(dir,1)
+    path('M21 -14Q39 -22 52 -37Q55 -20 44 -13L50 -15Q47 0 30 1Z','white')
+  })
+  box(-32,-19,64,47,8,'#ffffff')
+  path('M-29 -13L-4 5Q0 8 4 5L29 -13',null,'#0ba98e',5)
+}
 if(i===1){
-path('M-21 -42L0 -24L21 -42',null,'white',7);box(-41,-25,82,59,13,null,'white',8)
-path('M-17 -3v13M17 -3v13',null,'white',7)}
-if(i===2)txt('淘',0,28,79,'white',950)
-if(i===3)path('M10 -43C-21 -37 -18 -6 -8 6C10 27 27 -6 6 -13C-29 -25 -43 29 -10 36C35 47 56 -14 21 -32',null,'white',8)
+  box(-44,-33,88,61,9,null,'white',6)
+  for(let x=-31;x<35;x+=16)for(let y of [-23,18])box(x-4,y-2,9,4,1,'white')
+  e(7,-8,10,10,'#fff89b')
+  path('M-36 10L-15 -8L-3 3L7 -2L18 7L32 -7L36 10Z','white')
+}
+if(i===2){
+  path('M-36 -14L0 -29L36 -14V21L0 36L-36 21Z',null,'white',7)
+  path('M-36 -14L0 2L36 -14M0 2V34M-13 -11V-27Q-13 -49 2 -45Q15 -43 15 -26V-11',null,'white',6)
+}
+if(i===3){
+  for(let [j,h] of [11,24,37,17,27].entries()){
+    box(-39+j*17,-h-2,10,h*2,5,j===2?'#ffe893':'white')
+  }
+}
 box(-51,-56,102,31,18,L(-56,31,'#ffffff6b','#fff0'))
 box(-87,-137,174,56,26,'#6661b770')
 box(-87,-142,174,56,26,L(-142,56,'#ffffffee','#dff9ffb5'),'white',3)
@@ -143,7 +159,7 @@ for(let [v,f,w] of [[13,'#443c98',19],[8,'#a252b1',17],[3,'#ffacda',16],[0,L(-73
 })}
 })
 shade(142,1250,796,68,34,['#736fe5','#49419f','#3e3683'],7)
-txt('聊天加追番，4 小时 52 分钟就这样没了。',540,1295,31,'#fcffff')
+txt('示例数据　 /　 总计 6 小时 57 分钟',540,1295,31,'#fcffff')
 }
 title()
 heart(78,1240,31);star(994,1220,30)

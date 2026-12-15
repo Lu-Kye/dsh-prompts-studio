@@ -1,17 +1,17 @@
 {
   "model": "gpt-6.3-astra",
-  "effort": "medium",
+  "effort": "xhigh",
   "skills": [
     "imagegen"
   ],
   "size": "1254 × 1254",
   "output": "image_gen · 底层模型未返回",
-  "inputHash": "5d1068c71b9790ae069cca47572418e86c1f4ab9e8af1da35e4c07a2d899848f",
-  "previewHash": "9c0f00418131fd9a10931422c22b173813dfdc8b6e7bccc14f17e673f7ca5cbe",
   "usage": {
-    "inputTokens": 113540,
-    "cachedInputTokens": 99200,
-    "outputTokens": 518,
+    "inputTokens": 104668,
+    "cachedInputTokens": 102303,
+    "outputTokens": 133,
     "batchSize": 1
-  }
+  },
+  "inputHash": "831b9efe9408cab3c529d45a546607e259f0f0b991ce95646f72bf91874b131e",
+  "previewHash": "f221e9e874f8101b5c3da50163ff0ae0a664f827f00765c5b9377f596fbba3d5"
 }

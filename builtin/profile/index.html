@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Guizang</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Lumi 07 · 月面邮局 · 虚构角色示例</title>
 <style>
 body{margin:0;background:#030613;overflow:hidden}
 main{width:1440px;height:900px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--s));background:radial-gradient(ellipse at 49% 32%,#103fa6 0,#081e54 31%,#060e28 49%,#020510 76%);overflow:hidden}
 svg{display:block;font-family:"Helvetica Neue",Arial,sans-serif}
 .run .sign{animation:light 1.8s both}.run #object{animation:arrive 1.4s cubic-bezier(.12,.72,.23,1) both;transform-origin:50% 86%}
-@keyframes light{0%,23%,30%,37%{opacity:.08}26%,35%,49%,100%{opacity:1}}
+@keyframes light{0%,18%{opacity:.08}60%,100%{opacity:1}}
 @keyframes arrive{from{transform:translate(-65px,100px) rotate(8deg);opacity:0}}
 </style>
 <main id="stage"><svg width="1440" height="900" viewBox="0 0 1440 900">
@@ -28,19 +28,10 @@ svg{display:block;font-family:"Helvetica Neue",Arial,sans-serif}
 <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
 <clipPath id="port"><circle r="77"/></clipPath>
 <g id="letters" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<!-- G -->
-<path d="M199 84C240 14 174 -2 99 52C-4 127 -23 245 66 215C113 200 165 148 183 117C166 160 129 230 93 271M107 146Q177 113 239 111"/>
-<!-- u i -->
-<path d="M248 115C218 164 201 214 238 192Q268 173 300 114C265 194 269 232 354 112C294 232 337 204 398 125M372 79l10 -15"/>
-<!-- z -->
-<path d="M395 129Q428 99 467 112L383 198C419 163 477 224 480 170"/>
-<!-- a -->
-<path d="M559 125C548 87 501 117 481 161C455 225 518 192 565 110C526 197 543 221 598 144"/>
-<!-- n -->
-<path d="M612 110L572 192C602 145 678 67 653 135C622 210 642 211 699 140"/>
-<!-- g -->
-<path d="M769 123C759 88 709 115 691 164C673 214 728 194 779 107C753 167 729 252 675 278C633 299 613 261 674 229Q772 182 844 136"/>
-<path d="M208 255Q373 207 575 233"/>
+<path d="M92 145C45 113 174 -3 231 22C273 42 190 124 97 194C32 242 13 209 62 193C108 176 182 249 281 166"/>
+<path d="M300 109C191 277 325 183 376 102C300 231 368 219 452 109L393 199C460 118 550 34 473 191C571 81 611 83 569 153C517 239 618 187 675 104C599 223 653 212 738 144"/>
+<path d="M697 67L706 50M170 254Q340 199 565 238"/>
+<path d="M766 22Q767 65 806 66Q767 72 766 109Q762 71 724 66Q762 63 766 22Z" stroke-width="9"/>
 </g>
 </defs>
 <g id="object">
@@ -68,25 +59,21 @@ svg{display:block;font-family:"Helvetica Neue",Arial,sans-serif}
 <g transform="translate(160 239)">
 <circle r="83" fill="#0b2356" stroke="url(#edge)" stroke-width="3"/>
 <g clip-path="url(#port)">
-<circle r="78" fill="#7be1fa"/>
-<path d="M-83 26L77 -44V90H-80" fill="#3fa2ec"/>
-<path d="M-23 17L-32 48L16 67L19 22" fill="#b6634a"/>
-<path d="M-36 -10Q-38 -56 7 -54Q42 -54 42 -23L44 -4L53 9L44 13Q43 43 27 42L5 37L-21 19Z" fill="#ffca96"/>
-<path d="M2 14Q16 29 42 22Q42 48 21 42Q-3 37 -7 9" fill="#243052"/>
-<path d="M-24 24Q-52 6 -43 -28L-51 -24L-41 -41L-47 -46L-23 -52Q-5 -73 18 -61Q46 -63 50 -43L37 -44L41 -35Q12 -42 -9 -21L-8 1L-17 5Z" fill="#101a3b"/>
-<path d="M-38 -29Q-15 -57 17 -53M-29 -23Q-11 -41 7 -43" stroke="#354679" fill="none" stroke-width="3"/>
-<ellipse cx="-14" cy="4" rx="9" ry="12" fill="#ffb582"/>
-<g stroke="#101934" stroke-width="3" fill="none"><circle cx="20" cy="-6" r="14"/><path d="M6 -8L-10 -11M34 -8H40Q48 -20 52 -9Q54 5 44 5"/></g>
-<circle cx="25" cy="-6" r="2.6" fill="#0f1a39"/>
-<path d="M-81 90Q-79 51 -42 43L-36 25L16 49L23 42L55 83" fill="#ff792b"/>
-<path d="M-39 29Q-24 51 14 54L23 81L-9 54L-42 49" fill="#b43e2e"/>
+<circle r="78" fill="#123080"/>
+<path d="M40 -62A30 30 0 1 0 72 -28Q43 -24 40 -62" fill="#ffe095"/>
+<path d="M-50 -43v16m-8 -8h16M-16 -66v11m-6 -6h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<rect x="-45" y="36" width="90" height="50" rx="22" fill="#ff9342"/>
+<path d="M-12 -29L-19 -48" stroke="white" stroke-width="5"/>
+<circle cx="-19" cy="-48" r="7" fill="#ffbb58"/>
+<rect x="-51" y="-28" width="107" height="79" rx="37" fill="#e0f6ff" stroke="#79caff" stroke-width="6"/>
+<rect x="-32" y="-12" width="83" height="49" rx="24" fill="#142564"/>
+<path d="M-5 8v9M23 8v9" stroke="#7cfaff" stroke-width="9" stroke-linecap="round"/>
 </g></g>
 <g fill="white">
-<text x="280" y="225" font-weight="700" font-size="54" letter-spacing="-2">Guizang</text>
-<g transform="translate(522 207)"><circle r="15" fill="#30baff"/><path d="M-7 0L-2 5L8 -6" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-<text x="282" y="273" font-weight="600" font-size="29">128.6K<tspan dx="12" font-weight="400" font-size="24" fill="#b6d7ff">followers</tspan></text>
+<text x="278" y="226" font-weight="700" font-size="59" letter-spacing="-2">Lumi 07</text>
+<text x="282" y="275" font-weight="500" font-size="22" letter-spacing="6" fill="#b9eeff">LUNAR COURIER</text>
 <path d="M85 349H660" stroke="#8ecaff" opacity=".5"/>
-<text x="85" y="399" font-size="24" fill="#deefff" letter-spacing=".3">Digital artist exploring light, form and code.</text>
+<text x="265" y="405" font-size="25" fill="#deefff" letter-spacing="3">月面邮局 · 虚构角色示例</text>
 </g></g>
 <!-- thumb -->
 <path d="M356 684Q400 534 494 510Q562 507 534 582Q525 640 414 737" filter="url(#b)" fill="#010720"/>

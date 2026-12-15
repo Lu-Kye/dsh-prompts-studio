@@ -1,15 +1,15 @@
 {
   "model": "gpt-6.3-astra",
-  "effort": "medium",
+  "effort": "xhigh",
   "skills": [],
-  "output": "HTML / SVG · Chrome 截图",
   "size": "1080 × 1350",
-  "inputHash": "876966f9222e62f1b020c9a99f9f71751738d07c059989226d6c6d9107e2b237",
-  "previewHash": "ad09bb0da03454b7bd8c73401dee502cb91a7b40d74b3cb2528d8bddeb429ff3",
+  "output": "HTML · Chrome 截图 · 演示票 · 本次改版",
   "usage": {
-    "inputTokens": 389819,
-    "cachedInputTokens": 377728,
-    "outputTokens": 17474,
-    "batchSize": 3
-  }
+    "inputTokens": 127120,
+    "cachedInputTokens": 124361,
+    "outputTokens": 393,
+    "batchSize": 1
+  },
+  "inputHash": "9e25287841a61559d4fd82465975ff5c95f8a411435a4f5993562260630a8b6d",
+  "previewHash": "fa1a034a5a2cc9b519205dd748ef68d221ae2b8bbc0efd9748a2f9f3a3e1eb17"
 }
