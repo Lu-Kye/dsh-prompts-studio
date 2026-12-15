@@ -1,1 +1,49 @@
-# dsh-prompts-studio
+# DSH Prompts Studio
+
+在 DeepSeek Harness 官方 Web UI 的右侧栏浏览提示词、查看生成结果，调整风格或主题后插入当前草稿。社区开源插件，中文界面。
+
+![官方 DSH 右侧栏实测](docs/sidebar.png)
+
+内置 23 条提示词，包含 20 条归藏原文与 3 条原创游戏特效。19 个代码作品在 Chrome 中运行截图，4 个生图作品使用实际生成结果。搜索覆盖标题、风格词和正文。收藏保存在当前浏览器，文本修改仅在当前面板内保留。
+
+## 游戏特效
+
+| 作品 | 效果 | 预览 |
+| --- | --- | --- |
+| [星穹白鹿](builtin/summon/index.html) | SSR 抽卡、烫金卡背、星轨与逐星点亮 | [播放](builtin/summon/clip.mp4) |
+| [潮汐星阵](builtin/nova/index.html) | 法阵、晶体、能量光柱和冲击波 | [播放](builtin/nova/clip.mp4) |
+| [熔金工坊](builtin/forge/index.html) | 赤曜护符强化、金属扫光和数值跳动 | [播放](builtin/forge/clip.mp4) |
+
+下载仓库后可在浏览器中直接打开各作品的 index.html 进行交互。插件在详情页播放本地静音录像，不运行作品代码。
+
+## 安装
+
+已在官方 `@deepseek-ai/dsh@0.3.0-rc.1` 的隔离 web profile 验证。需提供 `sidebarRightTabs` 的版本。请确认 `dsh --version` 对应官方 CLI。
+
+在本仓库根目录执行以下命令。仓库包含预构建的 client.js，直接安装无需构建。
+
+```sh
+dsh plugin --profile web add "$PWD"
+dsh web
+```
+
+打开会话右上角的右侧边栏，在「开始」页选择 **Prompts Studio**。已有标签页时可通过加号进入。若已开着 DSH，安装后重启并刷新网页。卸载使用 `dsh plugin --profile web remove dsh-prompts-studio`。
+
+## 使用
+
+1. 搜索「Octane Render」或「磨砂玻璃」，点作品看原比例大图、生成模型、推理档位和实际 Skills。点图片可放大。
+2. 点风格词选中正文片段，或填写方括号参数。需要参考图或数据的模板需自行提供对应输入。可切换「仅用原文」，移除项目附加指令。
+3. 复制或插入草稿。插件不会自动发送或切换模型。编辑后仍显示初始示例。浏览无须 API Key，实际执行取决于当前 Agent 的能力。
+
+## 开发
+
+使用 Node.js 22+ 与 npm。运行 `npm ci` 和 `npm test` 重新生成客户端并校验目录和注册逻辑。修改后请连同 client.js 一起提交。运行 `npm pack --dry-run` 检查安装包。
+
+- [客户端](src/client/index.jsx) 通过官方右栏注册表和会话输入接口接入。React 由 DSH 提供。
+- [内置目录](builtin/catalog.json) 维护分类、原文出处、风格词和执行补充。
+- [制作预览](scripts/README.md) 说明元数据、哈希和截图流程。插件只加载静态图片和预录视频，不执行示例 HTML。
+- [早期调研](docs/design.md) 与 [选题草案](docs/prompt-research.md) 保留设计过程。实际入选以目录为准。
+
+## 授权
+
+项目采用 [MIT](LICENSE)。20 条提示词来自 [归藏](https://op7418.github.io/guizang-s-prompt/)，保留 [原始许可](builtin/LICENSE) 和 [署名](NOTICE.md)。本项目与 DeepSeek 无官方隶属关系。
