@@ -1,15 +1,16 @@
 import { build } from "esbuild";
 import { readFileSync as read, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { validateUsage } from "./usage.mjs";
+import { validateItem, validateMetadata } from "./metadata.mjs";
 const json = (path) => JSON.parse(read(path));
 const catalog = json("builtin/catalog.json").map((item) => {
+  validateItem(item);
   const dir = "builtin/" + item.id;
   const prompt = read(dir + "/prompt.md", "utf8").trimEnd();
   const input = [prompt, item.brief].filter(Boolean).join("\n\n");
   if (!existsSync(dir + "/run.json")) return { ...item, prompt, input };
   const run = json(dir + "/run.json");
-  validateUsage(run.usage, item.id);
+  validateMetadata(run, item.id, { recorded: true });
   const bytes = read(dir + "/preview.webp");
   const hash = (value) => createHash("sha256").update(value).digest("hex");
   if (hash(input) !== run.inputHash || hash(bytes) !== run.previewHash)

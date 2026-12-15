@@ -1,24 +1,17 @@
 import { readFileSync as read, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { validateUsage } from "./usage.mjs";
+import { validateItem, validateMetadata } from "./metadata.mjs";
 const [id, folder] = process.argv.slice(2);
 const item = JSON.parse(read("builtin/catalog.json")).find(
   (entry) => entry.id === id,
 );
 if (!item) throw Error("Unknown prompt");
+validateItem(item);
 const dir = "builtin/" + id;
 const hash = (data) => createHash("sha256").update(data).digest("hex");
 const meta = JSON.parse(read(folder + "/metadata.json"));
-validateUsage(meta.usage, id);
-if (
-  !meta.model ||
-  !meta.output ||
-  !meta.size ||
-  !meta.effort ||
-  !(meta.skills === null || Array.isArray(meta.skills))
-)
-  throw Error("Check metadata");
+validateMetadata(meta, id);
 const input = read(folder + "/input");
 const prompt = read(dir + "/prompt.md", "utf8").trimEnd();
 if (input.toString() !== [prompt, item.brief].filter(Boolean).join("\n\n"))
