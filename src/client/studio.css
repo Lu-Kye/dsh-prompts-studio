@@ -281,6 +281,14 @@
   color: var(--accent);
   text-align: right;
 }
+@container (min-width: 259px) {
+  .ps-facts[data-batch="false"] .ps-usage {
+    grid-row: 1 / 2;
+  }
+  .ps-facts[data-batch="false"] .ps-skills {
+    grid-area: 2 / 2 / 3 / -1;
+  }
+}
 @container (max-width: 258px) {
   .ps-facts {
     grid-template-columns: 40px minmax(0, 1fr);

@@ -21,11 +21,12 @@ function readRun(id) {
   const file = `builtin/${id}/run.json`;
   return existsSync(file) ? JSON.parse(read(file)) : null;
 }
-test("23 attributed or original prompts with searchable verbatim tags", () => {
-  assert.equal(new Set(items.map((x) => x.id)).size, 23);
+test("24 prompts with provenance and searchable verbatim tags", () => {
+  assert.equal(new Set(items.map((x) => x.id)).size, 24);
   assert.equal(items.filter((x) => x.category === "生图").length, 4);
   for (const x of items) {
     if (studio.includes(x.id)) assert.equal(x.source, null);
+    else if (x.id === "raincorner") assert.equal(x.source, "reference");
     else
       assert.match(
         x.source,
@@ -76,7 +77,7 @@ test("browser factory registers the DSH tab, renders gallery and disposes", () =
   });
   assert.equal(loaded.id, type.id);
   const html = renderToStaticMarkup(React.createElement(body));
-  assert.equal(html.match(/class="ps-entry"/g).length, 23);
+  assert.equal(html.match(/class="ps-entry"/g).length, 24);
   assert.ok(html.includes("Octane Render"));
   const cards = html.split("<article>").slice(1);
   const sorted = items.toSorted(
@@ -133,8 +134,23 @@ test("all previews have a run record and all three original effects have video",
     assert.equal(existsSync(dir + "/preview.webp"), !!run);
     assert.equal(!!run?.videoHash, effects.includes(x.id));
     if (!run) continue;
-    if (x.category !== "生图")
+    if (x.category !== "生图" && x.id !== "raincorner")
       assert.ok(read(dir + "/index.html").length > 1000);
+  }
+});
+
+test("rainy corner includes distinct Tuanjie Play Mode views in the bundle", () => {
+  const run = readRun("raincorner");
+  assert.equal(run.runner, "tcc-cli");
+  assert.equal(run.model, "codely-core");
+  assert.match(run.output, /Play Mode/);
+  assert.ok(run.extraViewHashes.length >= 2);
+  const client = read("client.js");
+  for (let i = 0; i <= run.extraViewHashes.length; i++) {
+    const suffix = i ? "-" + (i + 1) : "";
+    const bytes = readFileSync(`builtin/raincorner/preview${suffix}.webp`);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    assert.ok(client.includes(bytes.toString("base64")));
   }
 });
 

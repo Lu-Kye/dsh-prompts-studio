@@ -1,5 +1,18 @@
 [
   {
+    "id": "raincorner",
+    "title": "雨夜便利店 · 宵灯街角",
+    "category": "游戏",
+    "tags": [
+      "三渲二",
+      "雨夜",
+      "倒影",
+      "橱窗"
+    ],
+    "source": "reference",
+    "brief": "使用团结编辑器（Tuanjie Editor）制作可运行的真实 3D 场景。设计原创的「宵灯 YOI」24 小时店，使用琥珀黄、朱红与薄荷绿的灯箱和弯月标志，不出现真实商标。用近正交的俯视三分之四视角展示全景，再分别从临街和侧巷推近，实拍 Play Mode 下无 UI 的 Game View。"
+  },
+  {
     "id": "summon",
     "title": "SSR 抽卡 · 星穹来信",
     "tags": [

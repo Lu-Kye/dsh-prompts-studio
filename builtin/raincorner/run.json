@@ -1,0 +1,24 @@
+{
+  "runner": "tcc-cli",
+  "model": "codely-core",
+  "effort": "max",
+  "skills": [
+    "unity-cli",
+    "unity-csharp-scripting"
+  ],
+  "size": "1600 × 1000",
+  "output": "团结编辑器 2022.3.61t15 · Play Mode · Game View 实拍（4 个视角）",
+  "usage": {
+    "inputTokens": 10479769,
+    "cachedInputTokens": 10338048,
+    "outputTokens": 298623,
+    "batchSize": 1
+  },
+  "extraViewHashes": [
+    "ca23d661e1f7afe38dd76c3d7c1380cfdf0fa64cae5d2d765aee1f136c4407e7",
+    "c96dfdc149bfbe0e61bbe013623a3f1fbab6067a913c2c7bedc4f689102e72d3",
+    "861412add856f00e5dad7e9035cf79654f6482c306ce780840a32f3d584b861f"
+  ],
+  "inputHash": "e1c86205e274192b356ba2b0b0aba5d56f479f49558cd4daba15c044034fb068",
+  "previewHash": "5d4ab4f1bfaa91b23fd24dd4e1d63fd9499b1fb5d786f08be778dac0965035a1"
+}

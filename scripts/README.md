@@ -27,6 +27,16 @@
 
 ## 公开字段白名单
 
-`metadata.json` 只允许 `model`、`effort`、`skills`、`size`、`output` 及可选的 `usage`。模型、档位与技能使用公开的简短标识，尺寸按 `1440 × 900` 填写，输出说明控制在 120 字符内。无法确认技能时写 null。用量对象仅允许上表四项。输入与媒体哈希由脚本生成，不能从制作目录传入。
+`metadata.json` 只允许 `model`、`effort`、`skills`、`size`、`output` 及可选的 `usage`、`runner`。模型、档位与技能使用公开的简短标识，尺寸按 `1440 × 900` 填写，输出说明控制在 120 字符内。无法确认技能时写 null。用量对象仅允许上表四项。输入与媒体哈希由脚本生成，不能从制作目录传入。
+
+使用 tcc-cli 时，`runner` 只允许写 `tcc-cli`。未填写时沿用早期作品的 Codex 标识。多图作品在制作目录放置 result.png、result-2.png、result-3.png 等连续编号文件，最多 5 张。首图为封面，其他视角按编号排列。脚本生成 extraViewHashes 并逐项校验，调用者不能传入哈希或自定义路径。减少视角时请一并移除已弃用的预览文件。
 
 记录和打包时都会拒绝额外字段，手工修改的 run.json 同样受检。白名单无法判断全部文本语义，提交前仍需人工检查公开文案、组织信息和图片内容。目录条目仅保留 id、title、category、tags、source、brief。
+
+## 团结编辑器实拍
+
+雨夜便利店的制作使用 tcc-cli 指定 `codely/codely-core` 来编写店铺脚本，配合街道、镜面反射、雨景与镜头脚本。使用独立的 Tuanjie Editor 2022.3.61t15 内置渲染管线工程，进入 Play Mode 后在不同帧切换镜头，等待渲染完成，再通过 `ScreenCapture.CaptureScreenshotAsTexture` 保存 Game View。不要将外部参考图或编辑器 Scene View 作为实拍提交。
+
+此例的 Skills 记录整个制作流程中使用的技能。用量只覆盖店铺脚本生成会话中 codely-core 的 40 次已记录响应。按会话和模型筛选用量事件，逐次汇总输入、缓存命中和输出。缓存命中已计入输入。辅助模型、街道和灯光微调以及截图工作不计入这一数字。
+
+对于输入来源为 `reference` 的条目，先说明制作依据及公开版的差异。制作目录中的 input 使用可公开分发的提示词和执行补充。原始参考与完整会话留在本地。

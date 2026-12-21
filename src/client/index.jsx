@@ -74,11 +74,11 @@ function RunSummary({ run }) {
   const batch = batchLabel(usage);
   return (
     <span className="ps-run">
-      <span className="ps-facts">
+      <span className="ps-facts" data-batch={!!batch}>
         <span className="ps-key">模型</span>
         <span>{run?.model || "未记录"}</span>
         <span className="ps-key">Skills</span>
-        <span>{skillNames(run)}</span>
+        <span className="ps-skills">{skillNames(run)}</span>
         <span className="ps-usage">
           <span className="ps-key">Tokens</span>
           <span className="ps-total">{tokenTotal(usage)}</span>
@@ -409,7 +409,7 @@ function Detail({ x, close, text, edit, input }) {
               <dd className="ps-breakdown">
                 {tokenTotal(usage)}
                 {usage && run.runner === "tcc-cli" && (
-                  <small>仅统计本次 TCC 生成会话，含工具调用的上下文。</small>
+                  <small>仅统计店铺脚本的 {run.model} 用量，含工具调用的上下文。</small>
                 )}
                 {usage?.batchSize > 1 && (
                   <span>（{batchLabel(usage)}，无单件统计）</span>
