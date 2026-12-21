@@ -379,6 +379,41 @@
   max-height: 92vh;
   border-radius: 12px;
 }
+.ps-lib .ps-views {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+  justify-content: center;
+  cursor: default;
+}
+.ps-lib .ps-views button {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100px;
+  padding: 2px;
+  border: 2px solid transparent;
+  opacity: 0.68;
+}
+.ps-lib .ps-views button:is(:hover, [aria-pressed="true"]) {
+  opacity: 1;
+}
+.ps-lib .ps-views [aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.ps-lib .ps-views img {
+  display: block;
+  width: 100%;
+  max-height: 9vh;
+  object-fit: cover;
+  aspect-ratio: 1.6;
+  border-radius: 4px;
+}
+.ps-lib dialog:has(.ps-views) > img {
+  max-height: 79vh;
+}
+.ps-lib dialog .ps-views {
+  --accent: #c1baff;
+}
 .ps-detail dl {
   display: grid;
   grid-template-columns: 64px 1fr;
@@ -386,6 +421,11 @@
   gap: 5px;
   margin: 16px 0 10px;
   overflow-wrap: anywhere;
+}
+.ps-reference {
+  margin: 6px 0;
+  font-size: 12px;
+  opacity: 0.75;
 }
 .ps-detail dt {
   opacity: 0.6;

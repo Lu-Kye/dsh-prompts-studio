@@ -1,7 +1,9 @@
 import { validateUsage } from "./usage.mjs";
 
-const fields = ["model", "effort", "skills", "size", "output", "usage"];
+const fields = ["model", "effort", "skills", "size", "output", "usage", "runner"];
 const hashes = ["inputHash", "previewHash", "videoHash"];
+export const maxViews = 5;
+const isDigest = (s) => typeof s === "string" && /^[a-f0-9]{64}$/.test(s);
 const slug = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/;
 
 function checkKeys(value, allowed, label, id) {
@@ -17,12 +19,13 @@ function checkKeys(value, allowed, label, id) {
 // Validate both at ingestion and before bundling hand-edited JSON. Never
 // echo rejected values or field names, which may themselves be private.
 export function validateMetadata(meta, id, { recorded = false } = {}) {
-  checkKeys(meta, recorded ? [...fields, ...hashes] : fields, "metadata", id);
+  checkKeys(meta, recorded ? [...fields, ...hashes, "extraViewHashes"] : fields, "metadata", id);
   const { model, effort, skills, size, output, usage } = meta;
   const validName = (value) => typeof value === "string" && slug.test(value);
   if (
     !validName(model) ||
     !validName(effort) ||
+    (Object.hasOwn(meta, "runner") && meta.runner !== "tcc-cli") ||
     !(skills === null || (Array.isArray(skills) && skills.every(validName))) ||
     typeof size !== "string" ||
     !/^[1-9]\d{0,4} × [1-9]\d{0,4}$/.test(size) ||
@@ -36,8 +39,19 @@ export function validateMetadata(meta, id, { recorded = false } = {}) {
   if (recorded) {
     for (const key of hashes) {
       if (key === "videoHash" && !Object.hasOwn(meta, key)) continue;
-      if (typeof meta[key] !== "string" || !/^[a-f0-9]{64}$/.test(meta[key]))
+      if (!isDigest(meta[key]))
         throw Error("Invalid media or input hash: " + id);
+    }
+    if (Object.hasOwn(meta, "extraViewHashes")) {
+      const views = meta.extraViewHashes;
+      if (
+        !Array.isArray(views) ||
+        !views.length ||
+        views.length >= maxViews ||
+        !views.every(isDigest) ||
+        new Set([meta.previewHash, ...views]).size !== views.length + 1
+      )
+        throw Error("Invalid preview set: " + id);
     }
   }
 }
@@ -57,6 +71,7 @@ export function validateItem(item) {
     ) ||
     !(
       item.source === null ||
+      item.source === "reference" ||
       (typeof item.source === "string" && /^https:\/\//.test(item.source))
     ) ||
     !Array.isArray(item.tags) ||

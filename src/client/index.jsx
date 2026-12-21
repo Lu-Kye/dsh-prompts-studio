@@ -24,6 +24,7 @@ export function apply(ctx) {
 }
 
 const paths = {
+  photos: "M5 5h16v13H5z M2 8v13h15 M6 16l4-5 3 3 3-4 5 6 M10 8h.1",
   stack: "M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5",
   search: "M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
   list: "M4 5h2v2H4z M10 6h10 M4 11h2v2H4z M10 12h10 M4 17h2v2H4z M10 18h10",
@@ -122,7 +123,7 @@ function Studio({ inputActions }) {
       (filter === "全部" ||
         filter === x.category ||
         (filter === "收藏" && fav.includes(x.id))) &&
-      [x.title, ...x.tags, x.prompt]
+      [x.title, ...x.tags, x.prompt, x.brief, x.run?.model, x.run?.runner]
         .join(" ")
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
@@ -223,6 +224,12 @@ function Studio({ inputActions }) {
                         }
                       />
                     )}
+                    {x.extraViews?.length > 0 && (
+                      <span className="ps-play">
+                        <Icon name="photos" size={13} />
+                        {x.extraViews.length + 1} 张
+                      </span>
+                    )}
                     {x.video && (
                       <span className="ps-play">
                         <Icon name="play" size={12} filled />
@@ -270,6 +277,29 @@ function Detail({ x, close, text, edit, input }) {
   const area = useRef();
   const dialog = useRef();
   const [playing, play] = useState(false);
+  const [view, selectView] = useState(0);
+  const views = [x.image, ...(x.extraViews ?? [])];
+  function switchView(event) {
+    if (views.length < 2) return;
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const step = event.key === "ArrowLeft" ? -1 : 1;
+    selectView((index) => (index + step + views.length) % views.length);
+  }
+  const thumbnails = views.length > 1 && (
+    <div className="ps-views" role="group" aria-label="预览视角">
+      {views.map((src, i) => (
+        <button
+          key={i}
+          aria-label={`第 ${i + 1} 张预览`}
+          aria-pressed={view === i}
+          onClick={() => selectView(i)}
+        >
+          <img src={src} alt="" />
+        </button>
+      ))}
+    </div>
+  );
   function locate(word) {
     const start = text.toLowerCase().indexOf(word.toLowerCase());
     if (start < 0) return say("当前文本中没有该词");
@@ -314,7 +344,9 @@ function Detail({ x, close, text, edit, input }) {
           <Icon name="back" />
           返回
         </button>
-        {x.source ? (
+        {x.source === "reference" ? (
+          <small>参考截图 · 独立改写</small>
+        ) : x.source ? (
           <a target="_blank" rel="noreferrer" href={x.source}>
             归藏原文 ↗
           </a>
@@ -340,8 +372,9 @@ function Detail({ x, close, text, edit, input }) {
               <button
                 className="ps-preview"
                 onClick={() => dialog.current.showModal()}
+                onKeyDown={switchView}
               >
-                <img alt="放大预览" src={x.image} />
+                <img alt="放大预览" src={views[view]} />
                 <span>
                   <Icon name="expand" />
                 </span>
@@ -353,19 +386,31 @@ function Detail({ x, close, text, edit, input }) {
                 {playing ? "查看静帧" : "播放特效实录"}
               </button>
             )}
-            <dialog ref={dialog} onClick={() => dialog.current.close()}>
-              <img alt={x.title} src={x.image} />
+            {!playing && thumbnails}
+            <dialog
+              ref={dialog}
+              aria-label={x.title + " 大图预览"}
+              onKeyDown={switchView}
+              onClick={(event) => {
+                if (!event.target.closest("button")) dialog.current.close();
+              }}
+            >
+              <img alt={`${x.title} · ${view + 1}/${views.length}`} src={views[view]} />
+              {thumbnails}
             </dialog>
             <dl>
               <dt>生成模型</dt>
               <dd>
-                Codex · {run.model} · {run.effort}
+                {run.runner ?? "Codex"} · {run.model} · {run.effort}
               </dd>
               <dt>Skills</dt>
               <dd>{skillNames(run)}</dd>
               <dt>Tokens</dt>
               <dd className="ps-breakdown">
                 {tokenTotal(usage)}
+                {usage && run.runner === "tcc-cli" && (
+                  <small>仅统计本次 TCC 生成会话，含工具调用的上下文。</small>
+                )}
                 {usage?.batchSize > 1 && (
                   <span>（{batchLabel(usage)}，无单件统计）</span>
                 )}
@@ -404,16 +449,21 @@ function Detail({ x, close, text, edit, input }) {
             恢复默认
           </button>
         </header>
+        {x.source === "reference" && (
+          <p className="ps-reference">
+            灵感来自用户提供的截图。预览按截图中的提示词制作，以下为独立改写版。
+          </p>
+        )}
         {x.brief && text !== x.prompt && (
           <small>
             末尾已附执行补充　
             <button
               onClick={() => {
                 edit(x.prompt);
-                say("已切换为原文");
+                say(x.source === "reference" ? "已切换为正文" : "已切换为原文");
               }}
             >
-              仅用原文
+              {x.source === "reference" ? "仅用正文" : "仅用原文"}
             </button>
           </small>
         )}

@@ -1,5 +1,5 @@
 import { build } from "esbuild";
-import { readFileSync as read, existsSync } from "node:fs";
+import { readFileSync as read, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { validateItem, validateMetadata } from "./metadata.mjs";
 const json = (path) => JSON.parse(read(path));
@@ -15,6 +15,15 @@ const catalog = json("builtin/catalog.json").map((item) => {
   const hash = (value) => createHash("sha256").update(value).digest("hex");
   if (hash(input) !== run.inputHash || hash(bytes) !== run.previewHash)
     throw Error("Stale preview: " + item.id);
+  const hashes = run.extraViewHashes ?? [];
+  const files = readdirSync(dir).filter((f) => /^preview-.*\.webp$/.test(f));
+  if (hashes.length !== files.length)
+    throw Error("Untracked or missing preview: " + item.id);
+  const extraViews = hashes.map((digest, i) => {
+    const view = read(`${dir}/preview-${i + 2}.webp`);
+    if (hash(view) !== digest) throw Error("Stale preview: " + item.id);
+    return "data:image/webp;base64," + view.toString("base64");
+  });
   const video = existsSync(dir + "/clip.mp4") ? read(dir + "/clip.mp4") : null;
   if ((video && hash(video)) !== (run.videoHash ?? null))
     throw Error("Stale video: " + item.id);
@@ -24,6 +33,7 @@ const catalog = json("builtin/catalog.json").map((item) => {
     prompt,
     input,
     run,
+    extraViews,
     image: "data:image/webp;base64," + bytes.toString("base64"),
   };
 });
